@@ -19,6 +19,7 @@ assets/mark 는 index.html 안 SVG 심볼   공식 로고(ㅁ + ㄷ, 대각선 �
 assets/favicon.svg       공식 로고 파비콘
 assets/apple-touch-icon.png
 assets/og-image.png      공유 카드 (1200×630)
+assets/brand/og-myeongdo-2026.png  링크 미리보기용 새 OG 이미지 (1200×630, og:image가 가리키는 파일)
 assets/brand/            공모전 선정 공식 로고 원본 4종 (딥그린 가로/정사각, 블랙 가로, 화이트 정사각)
 assets/archive/          인스타그램 게시물 사진 (아카이브 그리드용, 4:5 크롭)
 assets/band-mt.jpg       MT 밴드 이미지
