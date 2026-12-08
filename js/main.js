@@ -215,13 +215,14 @@
     if (best !== numIdx) setNumber(best);
   }
 
-  // narrow screens: no side steps, so rotate the numbers by their own scroll range
+  // narrow screens: the panel is pinned, so follow the step whose text has reached the reading line
   function updateNumbersMobile() {
     if (!numberSection || !numSteps.length) return;
-    var r = numberSection.getBoundingClientRect();
-    var total = numberSection.offsetHeight - window.innerHeight;
-    var p = clamp((-r.top) / (total || 1), 0, 1);
-    var i = clamp(Math.floor(p * numSteps.length), 0, numSteps.length - 1);
+    var line = window.innerHeight * 0.55;
+    var i = 0;
+    numSteps.forEach(function (s, k) {
+      if (s.getBoundingClientRect().top <= line) i = k;
+    });
     if (i !== numIdx) setNumber(i);
   }
 

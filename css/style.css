@@ -242,7 +242,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .hero__scene {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 0 var(--pad);
+  text-align: center; padding: 58px var(--pad) 0;
   will-change: transform, opacity;
 }
 
@@ -263,7 +263,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   margin-bottom: clamp(18px, 3.4vh, 40px);
 }
 .hero__title {
-  font-size: clamp(88px, 27vw, 400px);
+  font-size: clamp(80px, min(31vw, 46vh), 440px);
   line-height: 1.1;
   letter-spacing: -0.055em;
   font-weight: 800;
@@ -587,12 +587,12 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 /* ==========================================================================
    BAND
    ========================================================================== */
-.band { position: relative; height: clamp(320px, 62vh, 620px); overflow: hidden; }
-.band__img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; filter: saturate(0.9) brightness(0.72); }
+.band { position: relative; height: clamp(300px, 56vh, 560px); overflow: hidden; }
+.band__img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; filter: saturate(0.92) brightness(0.86); }
 .band__overlay {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  background: linear-gradient(180deg, rgba(5, 14, 10, 0.5), rgba(5, 14, 10, 0.2) 45%, rgba(5, 14, 10, 0.75));
+  background: linear-gradient(180deg, rgba(5, 14, 10, 0.42), rgba(5, 14, 10, 0.12) 45%, rgba(5, 14, 10, 0.78));
   text-align: center;
 }
 .band__overlay .eyebrow { color: rgba(242, 240, 234, 0.62); }
@@ -837,7 +837,7 @@ section[id] { scroll-margin-top: 64px; }
     border-bottom: 1px solid var(--line-soft);
   }
   .numbers__name { min-height: 22px; }
-  .step { min-height: 64svh; padding: 18px 0; }
+  .step { min-height: 52svh; padding: 10px 0 26px; justify-content: flex-start; }
 
   .brand__stage { gap: 22px; }
   .brand__frame { aspect-ratio: 3 / 2; }
@@ -848,7 +848,7 @@ section[id] { scroll-margin-top: 64px; }
 
 @media (max-width: 734px) {
   .hero { height: 300vh; }
-  .hero__title { font-size: clamp(104px, 46vw, 240px); }
+  .hero__title { font-size: clamp(96px, min(46vw, 40vh), 240px); }
   .hero__mark { width: clamp(64px, 21vw, 110px); margin-bottom: 18px; }
   .hero__ten-num { font-size: 48vw; }
   .hero__ten { gap: 6px; }
