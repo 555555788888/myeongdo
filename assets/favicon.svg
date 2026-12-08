@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="명도">
-  <rect width="64" height="64" rx="15" fill="#0f2e1f"/>
-  <g transform="translate(3.5 14.6) scale(0.29)" fill="none" stroke="#ffffff" stroke-width="10">
-    <rect x="25" y="27" width="66" height="66"/>
-    <path d="M177 27H111V93H177"/>
+  <rect width="64" height="64" rx="14" fill="#0f2e1f"/>
+  <g transform="translate(8 18.3) scale(0.06234)">
+    <path fill="#f7f5ef" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
   </g>
 </svg>

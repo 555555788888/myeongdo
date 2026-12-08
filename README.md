@@ -1,7 +1,7 @@
 # 명도 — Myeongdo
 
-찐친 크루 **명도(@myeongdo_official)** 공식 홈페이지입니다.
-Apple 제품 페이지 구성(스크롤 리빌 · 스티키 스토리텔링 · 가로 갤러리 · 아코디언)을 참고해
+크루 **명도(@myeongdo_official)** 공식 홈페이지입니다. 2017년에 시작해 2027년 열 번째 해를 맞습니다.
+Apple 제품 페이지의 구성(스크롤 연동 히어로 · 스티키 타임라인 · 가로 갤러리 · 피니시 선택)을 참고해
 외부 라이브러리 없이 정적 파일만으로 만들었습니다.
 
 - 배포 주소: <https://555555788888.github.io/myeongdo/>
@@ -11,42 +11,37 @@ Apple 제품 페이지 구성(스크롤 리빌 · 스티키 스토리텔링 · �
 ## 구성
 
 ```
-index.html            페이지 전체 (모든 섹션 마크업)
-css/style.css         디자인 토큰 · 레이아웃 · 반응형 · 애니메이션
-js/main.js            스크롤 리빌, 스티키 숫자 스토리, 캐러셀, 아코디언, 구성원 렌더
-data/myeongdo.json    구성원 · 오픈 자리 데이터 (여기만 고치면 명단이 바뀝니다)
-assets/favicon.svg    ㅁㄷ 모노그램 파비콘
+index.html               페이지 전체 (모든 섹션 마크업)
+css/style.css            디자인 토큰 · 레이아웃 · 반응형 · 스크롤 애니메이션
+js/main.js               rAF 스크롤 엔진(히어로·연대기·숫자), 캐러셀, 필터, 로고 스위치, FAQ
+data/myeongdo.json       사실 기록(이름·10주년·구성원·다음 일정). 페이지는 정적 마크업을 씁니다
+assets/mark 는 index.html 안 SVG 심볼   공식 로고(ㅁ + ㄷ, 대각선 컷)
+assets/favicon.svg       공식 로고 파비콘
 assets/apple-touch-icon.png
-assets/og-image.png   공유 카드 이미지 (1200×630)
-qa-desktop.png        1440×900 QA 스크린샷
-qa-mobile.png         390×844 QA 스크린샷
-.nojekyll             GitHub Pages Jekyll 처리 생략
+assets/og-image.png      공유 카드 (1200×630)
+assets/brand/            공모전 선정 공식 로고 원본 4종 (딥그린 가로/정사각, 블랙 가로, 화이트 정사각)
+assets/archive/          인스타그램 게시물 사진 (아카이브 그리드용, 4:5 크롭)
+assets/band-mt.jpg       MT 밴드 이미지
+.nojekyll                GitHub Pages Jekyll 처리 생략
 ```
 
-## 구성원 추가하기
+## 섹션
 
-`data/myeongdo.json`의 `members` 배열에 항목을 넣으면 카드가 자동으로 추가됩니다.
-초기 글자는 `initial`, 강조색은 `accent`(딥 그린 계열), 스펙 표는 `spec` 배열(`k`/`v`)입니다.
-카드가 늘어나면 데스크톱 3열 · 태블릿 2열 · 모바일 1열로 흐르고, `다음 자리` 카드는 항상 마지막에 붙습니다.
-
-```json
-{
-  "id": "newbie",
-  "name": "홍길동",
-  "initial": "길",
-  "role": "역할",
-  "spec": [{ "k": "포지션", "v": "..." }],
-  "line": "한마디",
-  "accent": "#0f2e1f"
-}
-```
-
-> `file://`로 바로 열면 `fetch`가 막혀 내장 기본 명단으로 보입니다. 서버(로컬 HTTP 또는 GitHub Pages)로 열면 JSON이 적용됩니다.
+1. **히어로** — 340vh 스티키 스테이지. `명도` → `10 / TH ANNIVERSARY` → `열 번째 해를 준비하고 있어요.`
+   세 장면이 `scrollY` 진행도에 맞춰 실시간으로 교차합니다(`requestAnimationFrame`).
+2. **요약 · 다음 일정** — 2017 / 131 / 8 / 2027, 그리고 `2026. 12. 11 — 12 · 2026 겨울엠티(진행 예정)`.
+3. **10년 연대기** — 2017→2027을 스크롤로 훑는 스티키 보드. 연도에 따라 에피소드가 바뀝니다.
+4. **숫자** — 131개 게시물 / 100,000km / −2,000,000원 / 여덟 명.
+5. **하이라이트** — 13장 캐러셀(첫 장은 다가오는 겨울엠티).
+6. **아카이브** — 필터 탭(전체·MT·먹거리·인물·공지·릴스) + 실제 게시물 사진 그리드. 사진을 누르면 원래 게시물로 갑니다.
+7. **구성원** — 2026 하계 MT 중앙운영위원회 기준 여덟 명 + 오픈 자리.
+8. **로고** — 공모전 선정 공식 로고와 컬러 변주(딥그린·블랙·화이트), 규격 표.
+9. **선언문 · FAQ · 클로징**.
 
 ## 배포
 
 `main`과 `gh-pages` 두 브랜치에 같은 내용이 올라가 있고, GitHub Pages는 `gh-pages`(루트)를 바라봅니다.
-정적 파일만 쓰고 모든 경로가 상대 경로(`./`)라서 하위 경로(`/myeongdo/`)에서도 그대로 동작합니다.
+모든 경로가 상대 경로(`./`)라서 하위 경로(`/myeongdo/`)에서 그대로 동작합니다.
 
 ```bash
 git add -A && git commit -m "update"
@@ -54,13 +49,10 @@ git push origin main
 git push origin main:gh-pages
 ```
 
-- 저장소 이름을 바꾸면 `index.html`의 `og:image`·`twitter:image` 절대 주소도 함께 바꿔 주세요.
-- 폰트는 기기 시스템 폰트(Apple SD Gothic Neo / SF Pro, 없으면 Noto Sans KR 계열)를 쓰므로
-  웹폰트 다운로드가 없습니다.
+## 메모
 
-## 접근성 · 동작 메모
-
-- 모든 인터랙션은 키보드로도 됩니다(캐러셀 ←/→, Home/End, 아코디언 Enter/Space).
-- `prefers-reduced-motion`에서는 애니메이션과 스크롤 리빌이 즉시 표시로 바뀝니다.
-- 캐러셀은 네이티브 가로 스크롤 + scroll-snap이라 터치 스와이프가 그대로 됩니다.
-- 다크 섹션(스토리·선언문)과 라이트 섹션(하이라이트·아카이브·구성원·FAQ)이 교차합니다.
+- 폰트는 기기 시스템 폰트(Apple SD Gothic Neo / SF Pro, 없으면 Noto Sans KR 계열)를 씁니다. 웹폰트 다운로드가 없습니다.
+- 로고는 2026년 공모전 선정작이며, `index.html`의 `#mark` 심볼이 그 형태(ㅁ의 우상단·우하단 대각선 컷과 ㄷ의 연결)를 벡터로 옮긴 것입니다.
+- 아카이브 사진은 `@myeongdo_official` 게시물에서 내려받아 4:5로 크롭했습니다. 각 타일이 원본 게시물로 연결됩니다.
+- `prefers-reduced-motion`에서는 스크롤 애니메이션 없이 모든 장면이 정적으로 표시됩니다.
+- 캐러셀은 네이티브 가로 스크롤 + scroll-snap이라 터치 스와이프가 그대로 됩니다. 키보드 ←/→, Home/End도 됩니다.

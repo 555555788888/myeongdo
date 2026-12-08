@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>명도 — 함께할수록 선명해지는 우리.</title>
-<meta name="description" content="찐친 크루 명도의 공식 홈페이지. 명대전, 도반떼 100,000km 연대기, 박도빈의 ISA, 그리고 131개가 넘는 릴스까지 한 화면에서.">
-<meta name="theme-color" content="#0b2318">
-<meta name="color-scheme" content="light dark">
+<title>명도 — MYEONGDO</title>
+<meta name="description" content="2017년에 시작해 2027년 열 번째 해를 맞는 크루 명도. 131개의 게시물, 도반떼 100,000km, 박도빈의 ISA, 그리고 여덟 명.">
+<meta name="theme-color" content="#07120e">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://555555788888.github.io/myeongdo/">
 <meta property="og:site_name" content="명도">
 <link rel="canonical" href="https://555555788888.github.io/myeongdo/">
-<meta property="og:title" content="명도 — 함께할수록 선명해지는 우리.">
-<meta property="og:description" content="명대전 · 도반떼 100,000km · 박도빈의 ISA · 릴스 아카이브. 찐친 크루 명도의 공식 홈페이지.">
+<meta property="og:title" content="명도 — MYEONGDO">
+<meta property="og:description" content="2017 — 2027. 열 번째 해를 준비하는 크루, 명도.">
 <meta property="og:image" content="https://555555788888.github.io/myeongdo/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="명도 — 함께할수록 선명해지는 우리.">
-<meta name="twitter:description" content="명대전 · 도반떼 100,000km · 박도빈의 ISA · 릴스 아카이브.">
+<meta name="twitter:title" content="명도 — MYEONGDO">
+<meta name="twitter:description" content="2017 — 2027. 열 번째 해를 준비하는 크루, 명도.">
 <meta name="twitter:image" content="https://555555788888.github.io/myeongdo/assets/og-image.png">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -27,253 +27,410 @@
 </head>
 <body>
 
+<!-- 공식 로고: ㅁ의 우상단·우하단 대각선 컷이 ㄷ과 연결되는 형태 -->
 <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
   <defs>
-    <symbol id="mono" viewBox="0 0 200 120">
-      <rect x="25" y="27" width="66" height="66" fill="none" stroke="currentColor" stroke-width="10"/>
-      <path d="M177 27H111V93H177" fill="none" stroke="currentColor" stroke-width="10"/>
-    </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24">
-      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <symbol id="mark" viewBox="0 0 770 440">
+      <path fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
     </symbol>
     <symbol id="ig" viewBox="0 0 24 24">
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
-      <circle cx="17" cy="7" r="1.15" fill="currentColor"/>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="17" cy="7" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </defs>
 </svg>
 
 <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-<header class="gnav" id="gnav">
-  <div class="gnav__inner">
-    <a class="brand" href="#top" aria-label="명도 홈으로">
-      <svg class="brand__mark" aria-hidden="true"><use href="#mono"></use></svg>
-      <span class="brand__name">명도</span>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="명도, 맨 위로">
+      <svg class="nav__mark" aria-hidden="true"><use href="#mark"></use></svg>
+      <span class="nav__name">명도</span>
     </a>
-    <nav class="gnav__links" aria-label="주요 메뉴">
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="#ten" data-nav="ten">10주년</a>
+      <a href="#story" data-nav="story">숫자</a>
       <a href="#highlights" data-nav="highlights">하이라이트</a>
       <a href="#archive" data-nav="archive">아카이브</a>
       <a href="#members" data-nav="members">구성원</a>
-      <a href="#faq" data-nav="faq">FAQ</a>
+      <a href="#brand" data-nav="brand">로고</a>
     </nav>
-    <div class="gnav__actions">
-      <a class="btn btn--ghost btn--sm gnav__ig" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">
+    <div class="nav__side">
+      <a class="nav__ig" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#ig"></use></svg>
-        <span>인스타그램</span>
+        <span>Instagram</span>
       </a>
-      <button class="gnav__toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
-        <span class="gnav__bar"></span>
-        <span class="gnav__bar"></span>
+      <button class="nav__toggle" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기">
+        <span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="gnav__progress" id="gnavProgress" aria-hidden="true"></div>
+  <div class="nav__progress" id="navProgress" aria-hidden="true"></div>
 </header>
 
-<div class="menu" id="mobileMenu" hidden>
+<div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="모바일 메뉴">
+    <a href="#ten">10주년</a>
+    <a href="#story">숫자</a>
     <a href="#highlights">하이라이트</a>
     <a href="#archive">아카이브</a>
     <a href="#members">구성원</a>
+    <a href="#brand">로고</a>
     <a href="#faq">FAQ</a>
-    <a class="menu__ig" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">인스타그램 <span aria-hidden="true">↗</span></a>
   </nav>
   <p class="menu__foot">명도 · @myeongdo_official</p>
 </div>
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top" aria-labelledby="heroTitle">
-    <div class="hero__aura" aria-hidden="true"></div>
-    <div class="hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow" data-hero="1">MYEONGDO · @myeongdo_official</p>
-        <h1 class="hero__title" id="heroTitle" data-hero="2">명도</h1>
-        <p class="hero__tagline" data-hero="3">함께할수록 선명해지는 우리.</p>
-        <p class="hero__hello" data-hero="4">Hello, Myeongdo.</p>
-        <div class="hero__cta" data-hero="5">
-          <a class="btn btn--primary" href="#highlights">하이라이트 보기</a>
-          <a class="btn btn--text" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">
-            인스타그램 열기
-            <svg class="ico ico--arrow" aria-hidden="true"><use href="#arrow"></use></svg>
-          </a>
-        </div>
-        <ul class="hero__stats" data-hero="6">
-          <li><strong>131+</strong><span>게시물</span></li>
-          <li><strong>100,000km</strong><span>도반떼</span></li>
-          <li><strong>−2,000,000원</strong><span>박도빈 ISA</span></li>
-        </ul>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-label="명도 — 10주년">
+    <div class="hero__sticky">
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__scene hero__scene--intro" data-scene="intro">
+        <p class="hero__eyebrow">2017 — 2027 · 10TH ANNIVERSARY</p>
+        <svg class="hero__mark" aria-hidden="true"><use href="#mark"></use></svg>
+        <h1 class="hero__title">명도</h1>
+        <p class="hero__handle">MYEONGDO · @myeongdo_official</p>
       </div>
 
-      <div class="hero__stage" data-hero="7">
-        <div class="mono" data-tilt style="--tilt-x:0deg;--tilt-y:0deg;">
-          <div class="mono__inner">
-            <span class="mono__halo" aria-hidden="true"></span>
-            <span class="mono__gloss" aria-hidden="true"></span>
-            <svg class="mono__mark" aria-hidden="true"><use href="#mono"></use></svg>
-            <span class="mono__label" aria-hidden="true">Myeongdo</span>
+      <div class="hero__scene hero__scene--ten" data-scene="ten">
+        <p class="hero__kicker">COMING 2027</p>
+        <div class="hero__ten">
+          <span class="hero__ten-num">10</span>
+          <span class="hero__ten-unit">TH<br>ANNIVERSARY</span>
+        </div>
+        <p class="hero__years">2017 — 2027</p>
+        <p class="hero__ten-sub">명도, 열 번째 해.</p>
+      </div>
+
+      <div class="hero__scene hero__scene--outro" data-scene="outro">
+        <svg class="hero__mark hero__mark--sm" aria-hidden="true"><use href="#mark"></use></svg>
+        <p class="hero__outro">열 번째 해를<br>준비하고 있어요.</p>
+        <p class="hero__outro-sub">10년 · 131개 게시물 · 여덟 명</p>
+        <span class="hero__cue" aria-hidden="true"><span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SPECS ================= -->
+  <section class="specs" aria-label="명도 요약">
+    <div class="wrap specs__inner">
+      <div class="spec"><b>2017</b><span>시작한 해</span></div>
+      <div class="spec"><b>131</b><span>인스타그램 게시물</span></div>
+      <div class="spec"><b>8</b><span>구성원</span></div>
+      <div class="spec"><b>2027</b><span>10주년</span></div>
+    </div>
+  </section>
+
+  <!-- ================= UPCOMING ================= -->
+  <section class="next" aria-label="다음 일정">
+    <div class="wrap next__inner">
+      <p class="next__label"><span class="next__dot" aria-hidden="true"></span>Upcoming</p>
+      <p class="next__date">2026. 12. 11 — 12</p>
+      <p class="next__title">2026 겨울엠티</p>
+      <p class="next__state">진행 예정</p>
+    </div>
+  </section>
+
+  <!-- ================= 10 YEARS : 연대기 ================= -->
+  <section class="ten" id="ten" aria-labelledby="tenTitle">
+    <div class="ten__sticky">
+      <div class="wrap ten__inner">
+        <header class="ten__head">
+          <p class="eyebrow">2017 — 2027</p>
+          <h2 id="tenTitle" class="ten__title">10년.</h2>
+          <p class="ten__desc">2017년에 모인 여덟 명이 2027년에 열 번째 해를 맞아요. 인스타그램에 남은 기록은 2022년부터예요.</p>
+        </header>
+
+        <div class="ten__board">
+          <div class="ten__year-wrap" aria-hidden="true">
+            <span class="ten__year" id="tenYear">2017</span>
+            <span class="ten__year-ghost" id="tenYearGhost">2017</span>
           </div>
-          <span class="chip chip--1">2026.11.06 · 100,000km</span>
-          <span class="chip chip--2">명대전 시즌 1</span>
-          <span class="chip chip--3">ISA −2,000,000</span>
+
+          <ol class="ten__rail ten__rail--mobile" aria-hidden="true" id="tenRail"></ol>
+
+          <div class="ten__events" id="tenEvents">
+            <article class="ev" data-year="2017">
+              <p class="ev__date">2017</p>
+              <h3 class="ev__title">시작</h3>
+              <p class="ev__body">명도가 처음 모인 해예요. 인스타그램도, 릴스도, 계정도 없던 시절이에요.</p>
+            </article>
+            <article class="ev" data-year="2018">
+              <p class="ev__date">2018 — 2021</p>
+              <h3 class="ev__title">기록 이전</h3>
+              <p class="ev__body">사진은 남아 있지만 아카이브는 아직 없어요. 이 페이지가 다루는 기록은 그다음부터예요.</p>
+            </article>
+            <article class="ev" data-year="2022">
+              <p class="ev__date">2022</p>
+              <h3 class="ev__title">인스타그램 시작</h3>
+              <p class="ev__body">7월 12일 첫 게시물. 12월 31일, <b>윤근의 술집 입성</b>으로 한 해를 마무리했어요.</p>
+            </article>
+            <article class="ev" data-year="2023">
+              <p class="ev__date">2023</p>
+              <h3 class="ev__title">첫 유행어</h3>
+              <p class="ev__body">“짚라인은 저게 A급 자세다.” 그해 릴스는 대부분 이 한마디로 설명돼요.</p>
+            </article>
+            <article class="ev" data-year="2024">
+              <p class="ev__date">2024</p>
+              <h3 class="ev__title">레전드 MT</h3>
+              <p class="ev__body">명도 MT가 브랜드가 됐어요. 1호 팬 생일 축하 영상, 성연의 입대도 이 해예요.</p>
+            </article>
+            <article class="ev" data-year="2025">
+              <p class="ev__date">2025</p>
+              <h3 class="ev__title">여름의 정석</h3>
+              <p class="ev__body">하계 MT에 후원이 모였어요. 도드람 한돈, 텐퍼센트커피, 부창비계, 그리고 박도빈 어머니의 회까지.</p>
+            </article>
+            <article class="ev" data-year="2026">
+              <p class="ev__date">2026</p>
+              <h3 class="ev__title">숫자가 된 해</h3>
+              <p class="ev__body">도반떼 100,000km(11.06), 시동 3번의 위기(11.12), 박도빈 −2,000,000원(11.17), 그리고 131번째 게시물. 해가 끝나기 전에 <b>12월 11–12일, 2026 겨울엠티</b>가 남아 있어요.</p>
+            </article>
+            <article class="ev" data-year="2027">
+              <p class="ev__date">2027</p>
+              <h3 class="ev__title">10주년</h3>
+              <p class="ev__body">열 번째 해. 무엇을 할지는 아직 쓰지 않았어요.</p>
+            </article>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="hero__scroll" aria-hidden="true">
-      <span class="hero__scroll-line"></span>
-      <span class="hero__scroll-label">스크롤</span>
-    </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__row" id="tickerRow">
-      <span>명대전</span><i>·</i><span>도반떼 100,000km</span><i>·</i><span>박도빈 −2,000,000</span><i>·</i><span>명도 챌린지</span><i>·</i><span>찐친 크루</span><i>·</i><span>함께할수록 선명해지는 우리</span><i>·</i>
-      <span>명대전</span><i>·</i><span>도반떼 100,000km</span><i>·</i><span>박도빈 −2,000,000</span><i>·</i><span>명도 챌린지</span><i>·</i><span>찐친 크루</span><i>·</i><span>함께할수록 선명해지는 우리</span><i>·</i>
-    </div>
-  </div>
-
-  <!-- ============ STICKY STORY ============ -->
-  <section class="story" id="story" aria-labelledby="storyTitle">
-    <h2 class="visually-hidden" id="storyTitle">명도, 숫자로 보기</h2>
-    <div class="story__inner">
-      <div class="story__panel">
-        <p class="story__kicker">명도, 숫자로 보기</p>
-        <div class="story__figure">
-          <span class="story__num" id="storyNum" aria-live="polite">
-            <span class="story__digits" id="storyDigits">131</span><span class="story__suffix" id="storySuffix">+</span>
-          </span>
-          <span class="story__unit" id="storyUnit">인스타그램 게시물</span>
-        </div>
-        <div class="story__meter" aria-hidden="true"><span id="storyMeter"></span></div>
-        <div class="story__footer">
-          <span id="storyIndex">01</span>
-          <span class="story__footer-line"></span>
-          <span>04</span>
-        </div>
-      </div>
-
-      <div class="story__steps">
-        <article class="story__step" data-step="0" data-num-from="0" data-num-to="131" data-num-suffix="+" data-num-format="plain" data-unit="인스타그램 게시물">
-          <p class="story__tag">기록</p>
-          <h3>기록이 쌓이면<br>우리가 보여요.</h3>
-          <p>자동차, 투자, 릴스, 그리고 사소한 장난까지. 명도의 인스타그램에는 131개가 넘는 순간이 쌓여 있어요. 하나씩 보면 그냥 일상인데, 모아 보면 우리가 돼요.</p>
-        </article>
-
-        <article class="story__step" data-step="1" data-num-from="99000" data-num-to="100000" data-num-suffix="km" data-num-format="comma" data-unit="도반떼 주행거리">
-          <p class="story__tag">2026. 11. 06</p>
-          <h3>도반떼, 100,000<span class="nowrap">km</span>.</h3>
-          <p>10만 킬로 직전, 시동이 세 번이나 걸리지 않았어요. 결국 넘겼고, 크루는 그날을 기념일로 정했어요. 자동차 한 대가 우리의 시간을 그만큼 달렸다는 뜻이니까요.</p>
-        </article>
-
-        <article class="story__step" data-step="2" data-num-from="0" data-num-to="-2000000" data-num-suffix="원" data-num-format="comma" data-unit="박도빈 ISA 평가손익">
-          <p class="story__tag">투자</p>
-          <h3>박도빈, −2,000,000 돌파.</h3>
-          <p>개별주는 사지 않고 지수와 ETF만으로 이뤄낸 기록이에요. 케이크도 준비했어요. 축하인지 위로인지는 아직 정리 중이에요.</p>
-        </article>
-
-        <article class="story__step" data-step="3" data-num-from="0" data-num-to="0" data-num-suffix="" data-num-format="plain" data-unit="MMA 초대장">
-          <p class="story__tag">2026 · MMA</p>
-          <h3>초대장은 0장,<br>불참은 진심.</h3>
-          <p>올해 멜론 뮤직 어워드 시상식에 참석하지 않기로 했어요. 초대장은 오지 않았지만, 선언문은 진지하게 썼어요. 더 좋은 모습으로 다시 찾아뵙겠습니다.</p>
-        </article>
+        <ol class="ten__rail ten__rail--desktop" id="tenRailDesktop" aria-hidden="true"></ol>
       </div>
     </div>
   </section>
 
-  <!-- ============ HIGHLIGHTS ============ -->
+  <!-- ================= NUMBERS ================= -->
+  <section class="numbers" id="story" aria-labelledby="numTitle">
+    <h2 class="sr-only" id="numTitle">숫자로 보는 명도</h2>
+    <div class="numbers__sticky">
+      <div class="wrap numbers__inner">
+        <div class="numbers__panel">
+          <p class="numbers__label">명도, 숫자로</p>
+          <p class="numbers__figure">
+            <span class="numbers__num" id="numValue">131</span><span class="numbers__unit" id="numUnit">개</span>
+          </p>
+          <p class="numbers__name" id="numName">인스타그램 게시물</p>
+          <div class="numbers__meter" aria-hidden="true"><span id="numMeter"></span></div>
+          <p class="numbers__count"><span id="numNow">01</span><span class="numbers__slash">/</span>04</p>
+        </div>
+
+        <div class="numbers__steps" id="numSteps">
+          <article class="step" data-value="131" data-unit="개" data-name="인스타그램 게시물" data-format="plain">
+            <p class="step__tag">2022 — 2026</p>
+            <h3>4년, 131개</h3>
+            <p>2022년 7월 12일 첫 게시물부터 지금까지. 릴스, 공지, 밈, 회식 사진까지 전부 합친 숫자예요.</p>
+          </article>
+          <article class="step" data-value="100000" data-unit="km" data-name="도반떼 주행거리" data-format="comma">
+            <p class="step__tag">2026. 11. 06</p>
+            <h3>도반떼, 10만 킬로</h3>
+            <p>차주는 박도빈. 지구 두 바퀴 반을 달려 10만 킬로를 찍었어요. 계기판이 6자리라 10만이 딱 한 번 보인다고 해요.</p>
+          </article>
+          <article class="step" data-value="-2000000" data-unit="원" data-name="박도빈 ISA 평가손익" data-format="comma">
+            <p class="step__tag">2026. 11. 17</p>
+            <h3>박도빈의 ISA</h3>
+            <p>개별주 없이 지수와 ETF만으로 만든 숫자예요. 200만 원 순손실 파티를 열었고, 케이크는 진짜였어요.</p>
+          </article>
+          <article class="step" data-value="8" data-unit="명" data-name="구성원" data-format="plain">
+            <p class="step__tag">2017 — 2027</p>
+            <h3>여덟 명, 10년</h3>
+            <p>2026년 하계 MT 기준 중앙운영위원회는 여덟 명이에요. 위원장과 총무는 한 사람이 맡았어요.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HIGHLIGHTS ================= -->
   <section class="highlights" id="highlights" aria-labelledby="hlTitle">
     <div class="wrap">
-      <header class="section-head">
-        <p class="eyebrow reveal">Highlights</p>
-        <h2 id="hlTitle" class="reveal">명도의 순간들.</h2>
-        <p class="section-head__desc reveal">크루가 실제로 겪은 일들만 모았어요. 옆으로 넘겨 보세요.</p>
+      <header class="head">
+        <p class="eyebrow">Highlights</p>
+        <h2 id="hlTitle">열두 개의 장면.</h2>
+        <p class="head__desc">계정에 실제로 올라온 것들만 골랐어요. 옆으로 넘겨 보세요.</p>
       </header>
 
       <div class="carousel" data-carousel>
-        <div class="carousel__viewport" id="hlViewport" tabindex="0" role="group" aria-roledescription="캐러셀" aria-label="명도 하이라이트 모음">
+        <div class="carousel__viewport" id="hlViewport" tabindex="0" role="group" aria-roledescription="캐러셀" aria-label="명도 하이라이트">
           <ul class="carousel__track">
 
-            <li class="card card--md" aria-roledescription="슬라이드" aria-label="1 / 5">
-              <div class="card__visual visual--md">
-                <div class="visual__paper" aria-hidden="true">
-                  <span class="paper__line"></span><span class="paper__line"></span><span class="paper__line paper__line--short"></span>
-                </div>
-                <p class="visual__big">명대전</p>
-                <p class="visual__sub">명도 대신 전해드립니다</p>
+            <li class="card card--next" aria-roledescription="슬라이드" aria-label="1 / 13">
+              <div class="card__media card__media--next">
+                <span class="next-badge">Upcoming</span>
+                <span class="next-big">12.11</span>
+                <span class="next-word">2026 겨울엠티</span>
               </div>
               <div class="card__body">
-                <p class="card__tag">시그니처</p>
-                <h3>명대전</h3>
-                <p>크루의 소식과 컨텐츠를 대신 전하는 공지 시리즈예요. 제보는 DM으로 받아요. 사실 확인은 가끔 못 해요.</p>
-                <p class="card__meta">명도 대신 전해드립니다</p>
+                <p class="card__date">2026. 12. 11 — 12</p>
+                <h3>2026 겨울엠티</h3>
+                <p>12월 11일부터 12일까지, 이틀. 진행 예정이에요.</p>
+                <p class="card__meta">진행 예정</p>
               </div>
             </li>
 
-            <li class="card card--avante" aria-roledescription="슬라이드" aria-label="2 / 5">
-              <div class="card__visual visual--avante">
-                <div class="odo" aria-hidden="true">
-                  <span class="odo__num">100</span><span class="odo__comma">,</span><span class="odo__num">000</span><span class="odo__unit">km</span>
-                </div>
-                <div class="odo__ticks" aria-hidden="true"></div>
-                <p class="visual__sub">도반떼 10만km 연대기</p>
+            <li class="card card--photo" aria-roledescription="슬라이드" aria-label="2 / 13">
+              <div class="card__media">
+                <img src="./assets/archive/mt-2026.jpg" alt="2026 명도 하계방중 MT, 워터파크에서 찍은 단체사진" loading="lazy" width="980" height="1225">
+                <span class="card__badge">2026 MT</span>
               </div>
               <div class="card__body">
-                <p class="card__tag">2026. 11. 06</p>
-                <h3>도반떼 10만km 연대기</h3>
-                <p>10만 킬로를 앞두고 시동이 세 번 걸리지 않았어요. 그래도 넘겼어요. 자동차는 아직 멀쩡하고, 우리는 조금 더 늙었어요.</p>
-                <p class="card__meta">100,000km 달성</p>
+                <p class="card__date">2026 · 하계방중 MT</p>
+                <h3>일정 공개</h3>
+                <p>중앙운영위원회 구성 공고까지 붙였어요. 위원장과 총무는 김기륜, 운영위원은 일곱 명.</p>
+                <p class="card__meta">@myeongdo_official</p>
               </div>
             </li>
 
-            <li class="card card--isa" aria-roledescription="슬라이드" aria-label="3 / 5">
-              <div class="card__visual visual--isa">
-                <svg class="chart" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="none">
-                  <path class="chart__grid" d="M0 40H320M0 80H320M0 120H320M0 160H320"/>
-                  <path class="chart__line" d="M0 52 L34 60 L68 48 L102 74 L136 70 L170 96 L204 104 L238 128 L272 140 L320 156"/>
-                  <circle class="chart__dot" cx="320" cy="156" r="5"/>
-                </svg>
-                <p class="visual__big visual__big--sm">−2,000,000</p>
-                <p class="visual__sub">지수 · ETF만으로</p>
+            <li class="card card--stat" aria-roledescription="슬라이드" aria-label="2 / 12">
+              <div class="card__media card__media--stat">
+                <span class="big-num">100,000</span>
+                <span class="big-unit">km</span>
               </div>
               <div class="card__body">
-                <p class="card__tag">투자</p>
-                <h3>박도빈의 −200만</h3>
-                <p>개별주는 사지 않고 지수와 ETF만으로 이뤄낸 숫자예요. 케이크가 필요한 금액이에요. 축하는 진심이에요.</p>
-                <p class="card__meta">ISA · 지수투자</p>
+                <p class="card__date">2026. 11. 06</p>
+                <h3>도반떼, 10만 킬로</h3>
+                <p>“지구 두 바퀴 반 돌 동안 잔고장 없이 달려줘서 고맙다.” 차주 박도빈에게 박수를.</p>
+                <p class="card__meta">#도반떼 #10만km달성</p>
               </div>
             </li>
 
-            <li class="card card--mma" aria-roledescription="슬라이드" aria-label="4 / 5">
-              <div class="card__visual visual--mma">
-                <span class="quote" aria-hidden="true">“</span>
-                <p class="visual__quote">더 좋은 모습으로<br>다시 찾아뵙겠습니다.</p>
-                <p class="visual__sub">공식 선언문</p>
+            <li class="card card--quote" aria-roledescription="슬라이드" aria-label="3 / 12">
+              <div class="card__media card__media--quote">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>시동만 3번 넘게<br>걸어야 겨우.</p>
               </div>
               <div class="card__body">
-                <p class="card__tag">공지</p>
+                <p class="card__date">2026. 11. 12</p>
+                <h3>도반떼의 위기</h3>
+                <p>10만 킬로를 넘기자마자 시동 불량. 정비소 답변은 “원인 불명”, 진단기는 “이상 없음”이었어요.</p>
+                <p class="card__meta">명대전 · 속보</p>
+              </div>
+            </li>
+
+            <li class="card card--stat" aria-roledescription="슬라이드" aria-label="4 / 12">
+              <div class="card__media card__media--stat card__media--loss">
+                <span class="big-num">−2,000,000</span>
+                <span class="big-unit">원</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2026. 11. 17</p>
+                <h3>박도빈의 ISA</h3>
+                <p>개별주 안 하고 지수와 ETF만 했는데 이 정도면 재능이라는 평가. 순손실 파티를 열었어요.</p>
+                <p class="card__meta">#ISA계좌 #ETF투자 #지수투자</p>
+              </div>
+            </li>
+
+            <li class="card card--photo" aria-roledescription="슬라이드" aria-label="5 / 12">
+              <div class="card__media">
+                <img src="./assets/archive/mt-2025.jpg" alt="2025 명도 하계 MT, 해수욕장에서 현수막을 든 단체사진" loading="lazy" width="980" height="1225">
+                <span class="card__badge">2025 MT</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2025 · 하계 MT</p>
+                <h3>여름엔 MT</h3>
+                <p>2025년 여름, 해수욕장. 이 사진이 지금까지 가장 많이 저장된 게시물이에요.</p>
+                <p class="card__meta">@myeongdo_official</p>
+              </div>
+            </li>
+
+            <li class="card card--list" aria-roledescription="슬라이드" aria-label="6 / 12">
+              <div class="card__media card__media--list">
+                <ul>
+                  <li><b>도드람 한돈</b><span>물티슈 100매</span></li>
+                  <li><b>박도빈 어머님</b><span>회 5만원</span></li>
+                  <li><b>텐퍼센트커피</b><span>아메리카노 8잔</span></li>
+                  <li><b>(주)부창비계</b><span>회 15만원</span></li>
+                </ul>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2025 · MT 후원</p>
+                <h3>후원 릴레이</h3>
+                <p>MT 준비에 손을 보탠 곳들. 감사의 뜻으로 하나씩 릴스를 올렸어요.</p>
+                <p class="card__meta">4건</p>
+              </div>
+            </li>
+
+            <li class="card card--photo" aria-roledescription="슬라이드" aria-label="7 / 12">
+              <div class="card__media">
+                <img src="./assets/archive/selfie.jpg" alt="고양이 필터를 쓴 명도 멤버 두 명의 셀카" loading="lazy" width="980" height="1225">
+                <span class="card__badge">2025</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2025. 03. 29</p>
+                <h3>필터는 처음이에요</h3>
+                <p>김우진 생일. 두 사람 다 카메라를 똑바로 못 봤어요.</p>
+                <p class="card__meta">#생일 #고양이필터</p>
+              </div>
+            </li>
+
+            <li class="card card--quote" aria-roledescription="슬라이드" aria-label="8 / 12">
+              <div class="card__media card__media--quote">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>올해 멜론 뮤직 어워드<br>시상식에 참석하지<br>않기로 했습니다.</p>
+              </div>
+              <div class="card__body">
+                <p class="card__date">공지 · 패러디</p>
                 <h3>MMA 불참 선언</h3>
-                <p>“올해 멜론 뮤직 어워드(MMA) 시상식에 참석하지 않기로 했습니다. 더 좋은 모습으로 다시 찾아뵙겠습니다.”</p>
+                <p>초대는 오지 않았지만 불참은 진심이에요. 명도 공식 입장이라는 문구까지 붙였어요.</p>
                 <p class="card__meta">명도 공식 입장</p>
               </div>
             </li>
 
-            <li class="card card--reels" aria-roledescription="슬라이드" aria-label="5 / 5">
-              <div class="card__visual visual--reels">
-                <div class="reels__frames" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <p class="visual__big visual__big--sm">131+</p>
-                <p class="visual__sub">릴스 · 챌린지 아카이브</p>
+            <li class="card card--photo" aria-roledescription="슬라이드" aria-label="9 / 12">
+              <div class="card__media card__media--wide">
+                <img src="./assets/archive/teaser.jpg" alt="하계방중 레전드 엠티 COMING SOON 포스터" loading="lazy" width="1000" height="1000">
               </div>
               <div class="card__body">
-                <p class="card__tag">릴스</p>
-                <h3>명도 챌린지 &amp; 릴스</h3>
-                <p>정상수 챌린지 실패영상부터 “real or cake??”까지. 131개가 넘는 게시물 중에서 제일 많이 웃은 클립만 모았어요.</p>
-                <p class="card__meta">131+ 게시물</p>
+                <p class="card__date">2026. 09. 24</p>
+                <h3>레전드 엠티</h3>
+                <p>MT 예고 포스터. 고정 게시물로 올려 두었어요.</p>
+                <p class="card__meta">고정 게시물</p>
+              </div>
+            </li>
+
+            <li class="card card--stat" aria-roledescription="슬라이드" aria-label="10 / 12">
+              <div class="card__media card__media--stat">
+                <span class="big-num">131</span>
+                <span class="big-unit">posts</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2022 — 2026</p>
+                <h3>릴스 공장</h3>
+                <p>정상수 챌린지, real or cake, bakiwalk. 4년 동안 131개를 올렸어요.</p>
+                <p class="card__meta">#명도릴스공장</p>
+              </div>
+            </li>
+
+            <li class="card card--quote" aria-roledescription="슬라이드" aria-label="11 / 12">
+              <div class="card__media card__media--quote">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>잘 봐라<br>짚라인은 저게<br>A급 자세다.</p>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2023. 02</p>
+                <h3>짚라인 A급</h3>
+                <p>명도 릴스에서 가장 오래 살아남은 대사예요.</p>
+                <p class="card__meta">릴스</p>
+              </div>
+            </li>
+
+            <li class="card card--stat" aria-roledescription="슬라이드" aria-label="12 / 12">
+              <div class="card__media card__media--stat">
+                <span class="big-num">8</span>
+                <span class="big-unit">명</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2017 — 2027</p>
+                <h3>여덟 명, 10년</h3>
+                <p>2017년에 모인 그대로. 2027년에 열 번째 해를 맞아요.</p>
+                <p class="card__meta">COMING 2027</p>
               </div>
             </li>
 
@@ -281,263 +438,401 @@
         </div>
 
         <div class="carousel__ui">
-          <button class="carousel__btn" id="hlPrev" aria-label="이전 하이라이트" disabled>
-            <svg class="ico ico--arrow ico--left" aria-hidden="true"><use href="#arrow"></use></svg>
-          </button>
-          <div class="carousel__progress" aria-hidden="true"><span id="hlBar"></span></div>
-          <span class="carousel__count"><span id="hlNow">01</span> / 05</span>
-          <button class="carousel__btn" id="hlNext" aria-label="다음 하이라이트">
-            <svg class="ico ico--arrow" aria-hidden="true"><use href="#arrow"></use></svg>
-          </button>
+          <div class="carousel__buttons">
+            <button class="carousel__btn" id="hlPrev" aria-label="이전" disabled>
+              <svg class="ico ico--flip" aria-hidden="true"><use href="#arrow"></use></svg>
+            </button>
+            <button class="carousel__btn" id="hlNext" aria-label="다음">
+              <svg class="ico" aria-hidden="true"><use href="#arrow"></use></svg>
+            </button>
+          </div>
+          <div class="carousel__track-line" aria-hidden="true"><span id="hlBar"></span></div>
+          <p class="carousel__count"><span id="hlNow">01</span><span class="carousel__slash">/</span><span id="hlTotal">13</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ ARCHIVE ============ -->
-  <section class="archive" id="archive" aria-labelledby="arTitle">
-    <div class="wrap archive__grid">
-      <div class="archive__copy">
-        <p class="eyebrow reveal">Archive</p>
-        <h2 id="arTitle" class="reveal">다 지나간 일인데,<br>아직 선명해요.</h2>
-        <p class="reveal archive__desc">날짜가 붙은 것만 기록으로 남겨요. 나머지는 사진첩에 있어요.</p>
+  <!-- ================= ARCHIVE ================= -->
+  <section class="archive" id="archive" aria-labelledby="arTitle" data-theme="light">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow">Archive</p>
+        <h2 id="arTitle">있었던 일들.</h2>
+        <p class="head__desc">지난 기록과, 아직 오지 않은 날. 사진을 누르면 원래 게시물로 갑니다.</p>
+      </header>
 
-        <ol class="timeline reveal">
-          <li>
-            <span class="timeline__date">2026. 12. 08</span>
-            <span class="timeline__what">명도, 공식 홈페이지 오픈</span>
-          </li>
-          <li>
-            <span class="timeline__date">2026. 11. 06</span>
-            <span class="timeline__what">도반떼 100,000km 달성</span>
-          </li>
-          <li>
-            <span class="timeline__date">2026</span>
-            <span class="timeline__what">박도빈 ISA, −2,000,000원 돌파</span>
-          </li>
-          <li>
-            <span class="timeline__date">2026</span>
-            <span class="timeline__what">명도 릴스 &amp; 챌린지 — 게시물 131개</span>
-          </li>
-        </ol>
+      <div class="filters" role="group" aria-label="아카이브 필터">
+        <button class="chip is-on" data-filter="all" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="mt" aria-pressed="false">MT·여행</button>
+        <button class="chip" data-filter="food" aria-pressed="false">먹거리</button>
+        <button class="chip" data-filter="people" aria-pressed="false">인물</button>
+        <button class="chip" data-filter="notice" aria-pressed="false">공지·포스터</button>
+        <button class="chip" data-filter="reels" aria-pressed="false">릴스</button>
       </div>
 
-      <div class="archive__tiles">
-        <figure class="tile tile--reels reveal">
-          <div class="tile__art" aria-hidden="true">
-            <span class="tile__play"></span>
-            <span class="tile__strip"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+      <div class="grid" id="grid">
+        <figure class="tile tile--next" data-cat="mt">
+          <div class="tile__next">
+            <span class="tile__badge">진행 예정</span>
+            <span class="tile__nextdate">2026. 12. 11 — 12</span>
+            <span class="tile__nexttitle">2026 겨울엠티</span>
           </div>
-          <figcaption><span>명도 · 릴스</span><small>131+ 게시물</small></figcaption>
         </figure>
-        <figure class="tile tile--road reveal">
-          <div class="tile__art" aria-hidden="true"><span class="tile__road"></span></div>
-          <figcaption><span>도반떼 · 야경</span><small>100,000km</small></figcaption>
+
+        <figure class="tile tile--photo tile--tall" data-cat="mt">
+          <a href="https://www.instagram.com/p/DM35qa3z8tz/" target="_blank" rel="noopener">
+            <img src="./assets/archive/mt-2025.jpg" alt="2025 하계 MT 해수욕장 단체사진" loading="lazy" width="980" height="1225">
+            <figcaption><span>2025 하계 MT</span><small>해수욕장</small></figcaption>
+          </a>
         </figure>
-        <figure class="tile tile--night reveal">
-          <div class="tile__art" aria-hidden="true"><span class="tile__moon"></span><span class="tile__stars"></span></div>
-          <figcaption><span>명도 · 밤</span><small>일상</small></figcaption>
+
+        <figure class="tile tile--photo" data-cat="food">
+          <a href="https://www.instagram.com/p/Db0LU5ySd1i/" target="_blank" rel="noopener">
+            <img src="./assets/archive/sashimi.jpg" alt="회와 해산물이 차려진 상" loading="lazy" width="980" height="1225">
+            <figcaption><span>회</span><small>2026. 08. 09</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="mt">
+          <a href="https://www.instagram.com/p/Db4dLPkEuaE/" target="_blank" rel="noopener">
+            <img src="./assets/archive/mt-2026.jpg" alt="2026 하계방중 MT 워터파크 단체사진" loading="lazy" width="980" height="1225">
+            <figcaption><span>2026 하계방중 MT</span><small>일정 공개</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="people">
+          <a href="https://www.instagram.com/p/DHxr1I4xf1K/" target="_blank" rel="noopener">
+            <img src="./assets/archive/selfie.jpg" alt="고양이 필터를 쓴 두 멤버의 셀카" loading="lazy" width="980" height="1225">
+            <figcaption><span>김우진 생일</span><small>2025. 03. 29</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text tile--dark" data-cat="reels">
+          <a href="https://www.instagram.com/p/Dfb5UIwSnF0/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__num">100,000</span>
+              <span class="tile__unit">km</span>
+            </div>
+            <figcaption><span>도반떼 10만 킬로</span><small>2026. 11. 06</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="food">
+          <a href="https://www.instagram.com/p/DJt4tYpzMHr/" target="_blank" rel="noopener">
+            <img src="./assets/archive/yukhoe.jpg" alt="육회 한 접시" loading="lazy" width="980" height="1225">
+            <figcaption><span>육회</span><small>2025. 05. 16</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo tile--wide" data-cat="mt">
+          <a href="https://www.instagram.com/p/DPYp-LiEiXr/" target="_blank" rel="noopener">
+            <img src="./assets/archive/table-2025.jpg" alt="식당에서 찍은 2025 명도 MT 단체사진" loading="lazy" width="980" height="1225">
+            <figcaption><span>2025 명도 MT</span><small>첫날 밤</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="food">
+          <a href="https://www.instagram.com/p/DCwPwV1TnKh/" target="_blank" rel="noopener">
+            <img src="./assets/archive/kimchi.jpg" alt="김치와 수육이 놓인 상" loading="lazy" width="980" height="1225">
+            <figcaption><span>김치</span><small>2024. 11. 24</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text" data-cat="notice">
+          <a href="https://www.instagram.com/p/Df3R-lwpo9-/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__num">−2,000,000</span>
+              <span class="tile__unit">원</span>
+            </div>
+            <figcaption><span>박도빈 ISA</span><small>2026. 11. 17</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="food">
+          <a href="https://www.instagram.com/p/DJt4tYpzMHr/" target="_blank" rel="noopener">
+            <img src="./assets/archive/meat.jpg" alt="불판 위에 구워지는 고기" loading="lazy" width="980" height="1225">
+            <figcaption><span>고기</span><small>회식</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="notice">
+          <a href="https://www.instagram.com/p/DbibTgvEs9N/" target="_blank" rel="noopener">
+            <img src="./assets/archive/notice.jpg" alt="명도 하계방중 MT 중앙운영위원회 구성 공고 문서" loading="lazy" width="980" height="1225">
+            <figcaption><span>중앙운영위원회 공고</span><small>2026</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="food">
+          <a href="https://www.instagram.com/p/C8yRmiHxBQ3/" target="_blank" rel="noopener">
+            <img src="./assets/archive/stew.jpg" alt="냄비에 끓는 찌개" loading="lazy" width="980" height="1225">
+            <figcaption><span>찌개</span><small>2024. 06. 28</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text tile--dark" data-cat="reels">
+          <a href="https://www.instagram.com/p/DYG1ugTSoN4/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__word">정상수<br>챌린지</span>
+            </div>
+            <figcaption><span>실패영상</span><small>2026. 08</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="notice">
+          <a href="https://www.instagram.com/p/Ddq9IbfEq5K/" target="_blank" rel="noopener">
+            <img src="./assets/archive/teaser-title.jpg" alt="레전드 엠티 타이틀 이미지" loading="lazy" width="1000" height="1000">
+            <figcaption><span>레전드 엠티</span><small>2026. 09. 24</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text" data-cat="reels">
+          <a href="https://www.instagram.com/p/DfGb-QByGe9/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__word">real or<br>cake??</span>
+            </div>
+            <figcaption><span>real or cake</span><small>2026. 11</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text tile--dark" data-cat="reels">
+          <a href="https://www.instagram.com/p/DU4vSQnEu9b/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__word">윤근차<br>다 부수기</span>
+            </div>
+            <figcaption><span>고정 릴스</span><small>2026</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--text" data-cat="notice">
+          <a href="https://www.instagram.com/p/Cm1jhr9JYz7/" target="_blank" rel="noopener">
+            <div class="tile__art">
+              <span class="tile__year">2023</span>
+            </div>
+            <figcaption><span>첫 게시물</span><small>2022. 12. 31</small></figcaption>
+          </a>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============ MEMBERS ============ -->
+  <!-- ================= BAND ================= -->
+  <section class="band" aria-label="명도 MT">
+    <img class="band__img" src="./assets/band-mt.jpg" alt="2025 명도 하계 MT 단체사진" loading="lazy" width="1800" height="860">
+    <div class="band__overlay">
+      <p class="eyebrow">Every summer</p>
+      <p class="band__line">여름엔, MT.</p>
+    </div>
+  </section>
+
+  <!-- ================= MEMBERS ================= -->
   <section class="members" id="members" aria-labelledby="mmTitle">
     <div class="wrap">
-      <header class="section-head section-head--center">
-        <p class="eyebrow reveal">Members</p>
-        <h2 id="mmTitle" class="reveal">명도를 구성하는 사람들.</h2>
-        <p class="section-head__desc reveal">각자 다른 걸 맡고 있어요. 겹치는 건 웃음뿐이에요.</p>
+      <header class="head">
+        <p class="eyebrow">Members</p>
+        <h2 id="mmTitle">여덟 명.</h2>
+        <p class="head__desc">2026년 하계 MT 중앙운영위원회 기준이에요.</p>
       </header>
 
-      <div class="roster" id="roster" aria-live="polite">
-        <!-- rendered from data/myeongdo.json -->
-      </div>
-
-      <noscript>
-        <ul class="roster roster--fallback">
-          <li class="member"><h3>김기륜</h3><p>기록 · 사진 · 영상</p></li>
-          <li class="member"><h3>박도빈</h3><p>지수 · ETF 전담</p></li>
-          <li class="member"><h3>윤근</h3><p>이동 · 일정 · 드라이브</p></li>
-          <li class="member"><h3>김우진</h3><p>분위기 · 리액션</p></li>
-          <li class="member"><h3>백승빈</h3><p>아이디어 · 기획</p></li>
-          <li class="member"><h3>송준민</h3><p>사진 · 편집</p></li>
-          <li class="member"><h3>김석현</h3><p>정보 · 검색</p></li>
-          <li class="member"><h3>서한별(서하준)</h3><p>텐션 · 마무리</p></li>
-        </ul>
-      </noscript>
+      <ul class="roster">
+        <li class="member">
+          <p class="member__role">위원장 · 총무</p>
+          <h3 class="member__name">김기륜</h3>
+          <p class="member__meta">기록 · 사진 · 영상</p>
+          <p class="member__line">도반떼 100,000km를 찍은 사람.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">박도빈</h3>
+          <p class="member__meta">지수 · ETF</p>
+          <p class="member__line">도반떼 차주. ISA −2,000,000원.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">윤근</h3>
+          <p class="member__meta">이동 · 일정</p>
+          <p class="member__line">유일한 04년생.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">김우진</h3>
+          <p class="member__meta">분위기 · 현장</p>
+          <p class="member__line">두산에너빌리티 신입사원.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">김석현</h3>
+          <p class="member__meta">정보 · 검색</p>
+          <p class="member__line">모르면 바로 찾는 역할.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">백승빈</h3>
+          <p class="member__meta">기획 · 아이디어</p>
+          <p class="member__line">갑자기 시작하는 챌린지 담당.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">송준민</h3>
+          <p class="member__meta">사진 · 편집</p>
+          <p class="member__line">안 찍힌 게 없는 사람.</p>
+        </li>
+        <li class="member">
+          <p class="member__role">운영위원</p>
+          <h3 class="member__name">서한별</h3>
+          <p class="member__meta">텐션 · 마무리</p>
+          <p class="member__line">서하준으로도 불려요.</p>
+        </li>
+        <li class="member member--open">
+          <p class="member__role">Open seat</p>
+          <h3 class="member__name">다음 자리</h3>
+          <p class="member__meta">아직 비어 있어요</p>
+          <a class="btn btn--ghost" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">DM 보내기 <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- ============ STATEMENT ============ -->
-  <section class="statement" id="statement" aria-labelledby="stTitle">
-    <div class="statement__glow" aria-hidden="true"></div>
-    <div class="wrap statement__inner">
-      <p class="eyebrow reveal">Official Statement</p>
-      <blockquote class="statement__quote reveal">
-        <span class="statement__lead">올해 멜론 뮤직 어워드(MMA) 시상식에<br class="br-line"> 참석하지 않기로 했습니다.</span>
-        <span class="statement__sub">더 좋은 모습으로 다시 찾아뵙겠습니다.</span>
+  <!-- ================= BRAND ================= -->
+  <section class="brand" id="brand" aria-labelledby="brTitle">
+    <div class="wrap">
+      <header class="head">
+        <p class="eyebrow">Identity</p>
+        <h2 id="brTitle">공식 로고.</h2>
+        <p class="head__desc">2026년 공모전에서 선정된 로고예요. ㅁ의 우상단과 우하단을 대각선으로 잘라 ㄷ과 이어 붙였어요.</p>
+      </header>
+
+      <div class="brand__stage" data-brand>
+        <figure class="brand__frame" id="brandFrame">
+          <img src="./assets/brand/logo-green-wide.jpg" alt="딥 포레스트 그린 배경에 흰색으로 된 명도 공식 로고" id="brandImg" width="1312" height="809">
+        </figure>
+
+        <div class="brand__panel">
+          <div class="swatches" role="group" aria-label="로고 색상 선택">
+            <button class="swatch is-on" data-img="./assets/brand/logo-green-wide.jpg" data-ratio="1.62" data-label="딥 포레스트 그린 · 가로형" data-alt="딥 포레스트 그린 배경에 흰색으로 된 명도 공식 로고" aria-pressed="true">
+              <span class="swatch__dot swatch__dot--green"></span>
+              <span class="swatch__name">딥 그린</span>
+            </button>
+            <button class="swatch" data-img="./assets/brand/logo-black-wide.jpg" data-ratio="1.62" data-label="블랙 · 가로형" data-alt="블랙 배경에 흰색으로 된 명도 공식 로고" aria-pressed="false">
+              <span class="swatch__dot swatch__dot--black"></span>
+              <span class="swatch__name">블랙</span>
+            </button>
+            <button class="swatch" data-img="./assets/brand/logo-white-square.jpg" data-ratio="1" data-label="화이트 · 정사각형" data-alt="화이트 배경에 딥 그린으로 된 명도 공식 로고" aria-pressed="false">
+              <span class="swatch__dot swatch__dot--white"></span>
+              <span class="swatch__name">화이트</span>
+            </button>
+            <button class="swatch" data-img="./assets/brand/logo-green-square.jpg" data-ratio="1" data-label="딥 포레스트 그린 · 정사각형" data-alt="딥 포레스트 그린 배경에 흰색으로 된 정사각형 명도 로고" aria-pressed="false">
+              <span class="swatch__dot swatch__dot--green-sq"></span>
+              <span class="swatch__name">그린 스퀘어</span>
+            </button>
+          </div>
+          <p class="brand__label" id="brandLabel">딥 포레스트 그린 · 가로형</p>
+          <dl class="brand__specs">
+            <div><dt>형태</dt><dd>ㅁ + ㄷ, 대각선 컷 연결</dd></div>
+            <div><dt>비율</dt><dd>7 : 4 (가로형)</dd></div>
+            <div><dt>컬러</dt><dd>Forêt · Noir · Blanc</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATEMENT ================= -->
+  <section class="statement" aria-labelledby="stTitle" data-theme="light">
+    <div class="wrap">
+      <p class="eyebrow">Official statement</p>
+      <blockquote class="statement__quote" id="stTitle">
+        올해 멜론 뮤직 어워드 시상식에<br>참석하지 않기로 했습니다.
+        <cite>— 명도 드림</cite>
       </blockquote>
-      <p class="statement__sign reveal">— 명도 드림</p>
-      <div class="statement__meta reveal">
-        <span>2026</span><span class="dot"></span><span>명도 공식 입장</span><span class="dot"></span><span>패러디</span>
-      </div>
+      <p class="statement__meta">2026 · 공지 패러디 · 초대받은 적은 없습니다</p>
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="faq" id="faq" aria-labelledby="faqTitle">
-    <div class="wrap faq__wrap">
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle" data-theme="light">
+    <div class="wrap faq__inner">
       <header class="faq__head">
-        <p class="eyebrow reveal">Questions? Answers.</p>
-        <h2 id="faqTitle" class="reveal">궁금한 것들.</h2>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faqTitle">다섯 개.</h2>
       </header>
-
-      <div class="faq__tools reveal">
-        <button class="btn btn--ghost btn--sm" id="expandAll">모두 펼치기</button>
-        <button class="btn btn--ghost btn--sm" id="collapseAll">모두 접기</button>
-      </div>
 
       <div class="faq__list" id="faqList">
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
-            <span>명도는 어떤 모임인가요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1">
-            <div><p>찐친 크루예요. 차 타고, 투자하고, 릴스 찍고, 그러다 가끔 공지를 패러디해요. 규칙은 하나예요. 서로 놀리되, 진심은 남기기.</p></div>
-          </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" aria-expanded="false" aria-controls="fa1" id="fq1"><span>명도가 뭐예요?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="fa1" role="region" aria-labelledby="fq1"><div><p>2017년에 모인 여덟 명이에요. 차 타고, 먹고, 찍고, 가끔 공지를 패러디해요.</p></div></div>
         </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
-            <span>같이 놀고 싶으면 어떻게 해요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2">
-            <div><p>인스타그램 <a href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">@myeongdo_official</a>로 DM 주세요. 소개는 짧아도 돼요. 명대전에 나올 각오만 있으면 충분해요.</p></div>
-          </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" aria-expanded="false" aria-controls="fa2" id="fq2"><span>명대전이 뭐예요?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="fa2" role="region" aria-labelledby="fq2"><div><p>‘명도 대신 전해드립니다’의 줄임말이에요. 크루 소식을 속보 형식으로 전하는 시리즈예요. 도반떼 시동 불량도 이 코너로 나갔어요.</p></div></div>
         </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
-            <span>명대전이 뭔가요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3">
-            <div><p>‘명도 대신 전해드립니다’의 줄임말이에요. 크루의 소식과 컨텐츠를 공지 형식으로 대신 전하는 시그니처 시리즈예요. 제보와 정정은 DM으로 받아요.</p></div>
-          </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" aria-expanded="false" aria-controls="fa3" id="fq3"><span>도반떼는 뭐예요?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="fa3" role="region" aria-labelledby="fq3"><div><p>박도빈의 아반떼를 이르는 애칭이에요. 2026년 11월 6일 100,000km를 찍었고, 엿새 뒤 시동이 세 번 걸리지 않았어요.</p></div></div>
         </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
-            <span>도반떼가 뭐예요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4">
-            <div><p>크루가 타는 아반떼를 이르는 애칭이에요. 2026년 11월 6일 주행거리 100,000km를 찍었어요. 직전에 시동이 세 번 걸리지 않았던 건 지금도 비밀 이야기예요.</p></div>
-          </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" aria-expanded="false" aria-controls="fa4" id="fq4"><span>−2,000,000원은 자랑인가요?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="fa4" role="region" aria-labelledby="fq4"><div><p>기록이에요. 박도빈 님의 ISA 평가손익이고, 투자 조언이 아니에요.</p></div></div>
         </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
-            <span>−2,000,000원은 자랑인가요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5">
-            <div><p>기록이에요. 박도빈 님이 개별주 없이 지수와 ETF만으로 도달한 ISA 평가손익이에요. 케이크는 나왔고, 조언은 아닙니다. 투자 판단은 각자의 몫이에요.</p></div>
-          </div>
-        </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
-            <span>명도는 앞으로 뭘 하나요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6">
-            <div><p>명대전은 계속 나가고, 릴스도 계속 올려요. 정상수 챌린지처럼 갑자기 시작하는 챌린지가 제일 잦아요. 새 소식은 인스타그램에서 가장 먼저 올라와요.</p></div>
-          </div>
-        </div>
-
-        <div class="faq__item reveal">
-          <h3><button class="faq__q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
-            <span>MMA에 진짜 초대받았나요?</span>
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button></h3>
-          <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7">
-            <div><p>아니요. 그게 이 선언문의 핵심이에요. 초대는 오지 않았지만, 불참은 진심입니다.</p></div>
-          </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" aria-expanded="false" aria-controls="fa5" id="fq5"><span>같이 놀 수 있나요?</span><span class="faq__ico" aria-hidden="true"></span></button></h3>
+          <div class="faq__a" id="fa5" role="region" aria-labelledby="fq5"><div><p>인스타그램 <a href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">@myeongdo_official</a>로 DM 주세요. 소개는 짧아도 돼요.</p></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CLOSING ============ -->
+  <!-- ================= CLOSING ================= -->
   <section class="closing" aria-labelledby="clTitle">
     <div class="wrap closing__inner">
-      <svg class="closing__mono reveal" viewBox="0 0 200 120" aria-hidden="true"><use href="#mono"></use></svg>
-      <h2 id="clTitle" class="reveal">다음 순간도<br>같이 선명해져요.</h2>
-      <p class="reveal">명도는 계속 기록 중이에요. 새 소식은 인스타그램에서 가장 먼저 올라와요.</p>
-      <div class="closing__cta reveal">
-        <a class="btn btn--primary" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">
+      <svg class="closing__mark" aria-hidden="true"><use href="#mark"></use></svg>
+      <h2 id="clTitle">2027.</h2>
+      <p class="closing__line">열 번째 해에 봐요.</p>
+      <div class="closing__cta">
+        <a class="btn btn--solid" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#ig"></use></svg>
           @myeongdo_official
         </a>
         <a class="btn btn--text" href="https://litt.ly/myeongdo_official" target="_blank" rel="noopener">
-          리틀리 링크
-          <svg class="ico ico--arrow" aria-hidden="true"><use href="#arrow"></use></svg>
+          리틀리
+          <svg class="ico" aria-hidden="true"><use href="#arrow"></use></svg>
         </a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer" id="footer">
+<footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <a class="brand brand--footer" href="#top" aria-label="명도 홈으로">
-        <svg class="brand__mark" aria-hidden="true"><use href="#mono"></use></svg>
-        <span class="brand__name">명도</span>
+      <a class="footer__brand" href="#top" aria-label="명도, 맨 위로">
+        <svg class="footer__mark" aria-hidden="true"><use href="#mark"></use></svg>
+        <span>명도</span>
       </a>
       <nav class="footer__nav" aria-label="푸터 메뉴">
-        <a href="#highlights">하이라이트</a>
+        <a href="#ten">10주년</a>
         <a href="#archive">아카이브</a>
         <a href="#members">구성원</a>
+        <a href="#brand">로고</a>
         <a href="#faq">FAQ</a>
-        <a href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener">인스타그램 ↗</a>
       </nav>
     </div>
 
-    <div class="footer__fine">
-      <p class="footer__note">작은 글씨도 읽어 주세요. 명도답게 적어 두었어요.</p>
-      <ol>
-        <li>명도는 친구들끼리 모인 크루입니다. 법인도, 사업자등록도, 이사회도 없습니다.</li>
-        <li>−2,000,000원은 박도빈 님의 ISA 평가손익이며, 자랑도 조언도 아닙니다. 투자 판단은 각자의 몫입니다.</li>
-        <li>100,000km는 도반떼의 주행거리이고, 시동 3번 위기는 실화입니다.</li>
-        <li>MMA 불참 공지는 패러디입니다. 초대받은 적은 없습니다.</li>
-        <li>수치는 크루가 직접 기록한 값이며, 반올림과 애정이 섞여 있을 수 있습니다.</li>
-        <li>이 페이지의 디자인은 애플 제품 페이지의 구성 방식에 경의를 표합니다.</li>
-      </ol>
-    </div>
+    <ul class="footer__notes">
+      <li>명도는 여덟 명의 크루예요. 법인도, 사업자등록도 없어요.</li>
+      <li>131는 2026년 12월 8일 기준 @myeongdo_official 게시물 수예요.</li>
+      <li>100,000km는 도반떼의 주행거리이고, 차주는 박도빈이에요.</li>
+      <li>−2,000,000원은 박도빈 님의 ISA 평가손익이며 투자 조언이 아니에요.</li>
+      <li>MMA 불참 공지는 패러디예요. 초대받은 적은 없어요.</li>
+      <li>로고는 2026년 공모전 선정작이며, 이 페이지의 구성은 애플 제품 페이지를 참고했어요.</li>
+    </ul>
 
     <div class="footer__bottom">
-      <p>Copyright © 2026 명도. All rights reserved, 대충.</p>
-      <p class="footer__handle">@myeongdo_official</p>
+      <p>© 2017 — 2027 명도</p>
+      <p>@myeongdo_official</p>
     </div>
   </div>
 </footer>
-
-<div class="pill" id="pill" aria-hidden="true">
-  <span class="pill__brand">
-    <svg class="pill__mark" aria-hidden="true"><use href="#mono"></use></svg>
-    <span class="pill__text"><strong>명도</strong><span>@myeongdo_official</span></span>
-  </span>
-  <a class="pill__cta" href="https://www.instagram.com/myeongdo_official" target="_blank" rel="noopener" tabindex="-1">
-    인스타 바로가기
-    <svg class="ico ico--arrow" aria-hidden="true"><use href="#arrow"></use></svg>
-  </a>
-</div>
 
 <script src="./js/main.js" defer></script>
 </body>
