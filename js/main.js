@@ -407,9 +407,24 @@
       { id: 'dobin', name: '박도빈', initial: '도', role: '투자 실험', accent: '#143d29',
         spec: [{ k: '포지션', v: '지수 · ETF 전담' }, { k: '시그니처', v: 'ISA −2,000,000원' }],
         line: '지수는 배신하지 않는다고 믿어요.' },
-      { id: 'yungeun', name: '이윤근', initial: '윤', role: '여정', accent: '#1b4d34',
-        spec: [{ k: '포지션', v: '이동 · 일정 · 바다' }, { k: '시그니처', v: '제주 2027' }],
-        line: '바다는 예약이 필요 없어요.' }
+      { id: 'yungeun', name: '윤근', initial: '윤', role: '여정', accent: '#1b4d34',
+        spec: [{ k: '포지션', v: '이동 · 일정 · 드라이브' }, { k: '시그니처', v: '윤근차 다 부수기' }],
+        line: '이번엔 안 부수고 갈게요.' },
+      { id: 'woojin', name: '김우진', initial: '우', role: '분위기', accent: '#16452f',
+        spec: [{ k: '포지션', v: '분위기 · 리액션' }, { k: '시그니처', v: '제일 먼저 웃는 사람' }],
+        line: '웃음은 제가 먼저 갑니다.' },
+      { id: 'seungbin', name: '백승빈', initial: '승', role: '아이디어', accent: '#1d5238',
+        spec: [{ k: '포지션', v: '아이디어 · 기획' }, { k: '시그니처', v: '갑자기 시작하는 챌린지' }],
+        line: '이거 재밌을 것 같은데요?' },
+      { id: 'junmin', name: '송준민', initial: '준', role: '사진', accent: '#245c3f',
+        spec: [{ k: '포지션', v: '사진 · 편집' }, { k: '시그니처', v: '안 찍힌 게 없어요' }],
+        line: '이거 찍어도 돼요?' },
+      { id: 'seokhyeon', name: '김석현', initial: '석', role: '정보', accent: '#0c2a1c',
+        spec: [{ k: '포지션', v: '정보 · 검색' }, { k: '시그니처', v: '모르면 바로 찾아요' }],
+        line: '그거 제가 찾아볼게요.' },
+      { id: 'hanbyeol', name: '서한별(서하준)', initial: '한', role: '텐션', accent: '#2a6a49',
+        spec: [{ k: '포지션', v: '텐션 · 마무리' }, { k: '시그니처', v: '끝까지 안 가라앉아요' }],
+        line: '끝까지 같이 있어요.' }
     ],
     openSeat: { title: '다음 자리', desc: '명도는 아직 자리가 남아 있어요. 인스타그램 DM으로 인사해 주세요.', ctaLabel: 'DM 보내기' }
   };
