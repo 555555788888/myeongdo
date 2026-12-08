@@ -1,0 +1,63 @@
+{
+  "name": "명도",
+  "nameEn": "Myeongdo",
+  "handle": "@myeongdo_official",
+  "instagram": "https://www.instagram.com/myeongdo_official",
+  "littly": "https://litt.ly/myeongdo_official",
+  "tagline": "함께할수록 선명해지는 우리.",
+  "hello": "Hello, Myeongdo.",
+  "updatedAt": "2026-12-08",
+  "motto": "선명하게, 함께.",
+  "stats": [
+    { "value": 131, "suffix": "+", "label": "인스타그램 게시물", "display": "131+" },
+    { "value": 100000, "suffix": "km", "label": "도반떼 주행거리", "display": "100,000km" },
+    { "value": -2000000, "suffix": "원", "label": "박도빈 ISA 평가손익", "display": "−2,000,000원" },
+    { "value": 2027, "suffix": "", "label": "다음 제주 여정", "display": "2027.01.27" }
+  ],
+  "members": [
+    {
+      "id": "giryun",
+      "name": "김기륜",
+      "initial": "기",
+      "role": "기록",
+      "spec": [
+        { "k": "포지션", "v": "기록 · 사진 · 영상" },
+        { "k": "시그니처", "v": "도반떼 100,000km" },
+        { "k": "요즘", "v": "홈페이지까지 만들었어요" }
+      ],
+      "line": "일단 찍고 보는 편이에요.",
+      "accent": "#0f2e1f"
+    },
+    {
+      "id": "dobin",
+      "name": "박도빈",
+      "initial": "도",
+      "role": "투자 실험",
+      "spec": [
+        { "k": "포지션", "v": "지수 · ETF 전담" },
+        { "k": "시그니처", "v": "ISA −2,000,000원" },
+        { "k": "원칙", "v": "개별주는 사지 않아요" }
+      ],
+      "line": "지수는 배신하지 않는다고 믿어요.",
+      "accent": "#143d29"
+    },
+    {
+      "id": "yungeun",
+      "name": "이윤근",
+      "initial": "윤",
+      "role": "여정",
+      "spec": [
+        { "k": "포지션", "v": "이동 · 일정 · 바다" },
+        { "k": "시그니처", "v": "제주 2027" },
+        { "k": "원칙", "v": "가는 길이 목적지예요" }
+      ],
+      "line": "바다는 예약이 필요 없어요.",
+      "accent": "#1b4d34"
+    }
+  ],
+  "openSeat": {
+    "title": "다음 자리",
+    "desc": "명도는 아직 자리가 남아 있어요. 인스타그램 DM으로 인사해 주세요.",
+    "ctaLabel": "DM 보내기"
+  }
+}
