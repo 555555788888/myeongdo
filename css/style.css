@@ -413,7 +413,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .hero__title {
   font-size: clamp(76px, 11.5vw, 178px);
-  line-height: .86;
+  line-height: 1.06;
+  padding-bottom: 0.08em;
   letter-spacing: -0.055em;
   font-weight: 700;
   margin-top: 18px;
