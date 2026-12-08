@@ -102,23 +102,41 @@
 
   function updateHero(p) {
     if (!hero) return;
-    hero.style.setProperty('--i-o', (1 - seg(p, 0.18, 0.32)).toFixed(4));
-    hero.style.setProperty('--i-y', (-7 * seg(p, 0, 0.32)).toFixed(3));
-    hero.style.setProperty('--i-s', (1 + 0.1 * seg(p, 0, 0.32)).toFixed(4));
+    hero.style.setProperty('--i-o', (1 - seg(p, 0.18, 0.40)).toFixed(4));
+    hero.style.setProperty('--i-y', (-7 * seg(p, 0, 0.40)).toFixed(3));
+    hero.style.setProperty('--i-s', (1 + 0.09 * seg(p, 0, 0.40)).toFixed(4));
 
-    var tin = seg(p, 0.24, 0.38);
-    var tout = seg(p, 0.58, 0.72);
-    hero.style.setProperty('--t-o', (tin * (1 - tout)).toFixed(4));
-    hero.style.setProperty('--t-y', ((1 - tin) * 9 - tout * 7).toFixed(3));
-    hero.style.setProperty('--t-s', (0.92 + tin * 0.08 - tout * 0.03).toFixed(4));
-
-    var oin = seg(p, 0.64, 0.80);
-    hero.style.setProperty('--o-o', oin.toFixed(4));
-    hero.style.setProperty('--o-y', ((1 - oin) * 9).toFixed(3));
+    var tin = seg(p, 0.26, 0.52);
+    hero.style.setProperty('--t-o', tin.toFixed(4));
+    hero.style.setProperty('--t-y', ((1 - tin) * 9).toFixed(3));
+    hero.style.setProperty('--t-s', (0.94 + tin * 0.06).toFixed(4));
 
     hero.style.setProperty('--glow-o', (0.95 - 0.45 * p).toFixed(3));
     hero.style.setProperty('--glow-s', (1 + 0.4 * p).toFixed(3));
     hero.style.setProperty('--glow-y', (p * 60).toFixed(1));
+  }
+
+  /* ----------------------------------------------------------- scroll hint */
+  var scrollHint = $('#scrollHint');
+  var footer = $('.footer');
+
+  function updateHint(y, docMax) {
+    if (!scrollHint) return;
+    var vh = window.innerHeight;
+    var hide = false;
+    if (footer) {
+      var fr = footer.getBoundingClientRect();
+      if (fr.top < vh - 16) hide = true;
+    }
+    if (docMax - y < 120) hide = true;
+    scrollHint.classList.toggle('is-hidden', hide);
+
+    var probe = vh - 30;
+    var onLight = lightSections.some(function (sec) {
+      var r = sec.getBoundingClientRect();
+      return r.top <= probe && r.bottom > probe;
+    });
+    scrollHint.classList.toggle('is-light', onLight);
   }
 
   /* ------------------------------------------------------------ ten years */
@@ -375,6 +393,7 @@
 
     var docMax = root.scrollHeight - window.innerHeight;
     updateNav(y, docMax);
+    updateHint(y, docMax);
 
     if (!reduceMotion && hero) {
       var hr = hero.getBoundingClientRect();
@@ -416,7 +435,6 @@
     if (hero) {
       hero.style.setProperty('--i-o', '1');
       hero.style.setProperty('--t-o', '0');
-      hero.style.setProperty('--o-o', '0');
     }
     if (tenEvents.length) tenEvents.forEach(function (ev) { ev.classList.add('is-on'); });
   }
