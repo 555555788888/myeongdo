@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* iOS Safari가 새로고침·뒤로가기·bfcache 복원에서 이전 스크롤 위치(예: 명예의 전당 하단)를
+   되살리지 못하게 하고, 항상 맨 위 거대 '명도' 히어로(scrollY = 0)부터 시작한다.
+   #honor 같은 해시로 들어온 경우에는 그 섹션으로 그대로 이동한다. */
+(function () {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (!window.location.hash) document.documentElement.classList.add('start-at-top');
+})();
+</script>
 <title>명도 — MYEONGDO</title>
 <meta name="description" content="명도 공식 홈페이지. 2017년에 시작해 2027년 10주년. @myeongdo_official">
 <meta name="theme-color" content="#07120e">

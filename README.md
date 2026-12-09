@@ -61,5 +61,6 @@ git push origin main:gh-pages
 - `assets/archive/`에는 `@myeongdo_official` 실제 게시물 이미지가 들어 있습니다. 히어로·카드·타일 어디에도 그림 없는 빈 카드는 없습니다.
 - 로고는 2026년 공모전 선정작이며, `index.html`의 `#mark` 심볼이 그 형태(ㅁ의 우상단·우하단 대각선 컷과 ㄷ의 연결)를 벡터로 옮긴 것입니다.
 - 아카이브 사진은 `@myeongdo_official` 게시물에서 내려받아 4:5로 크롭했습니다. 각 타일이 원본 게시물로 연결됩니다.
+- **첫 진입은 항상 맨 위(거대 `명도` 히어로, `scrollY = 0`)에서 시작합니다.** iOS Safari가 새로고침·뒤로가기·bfcache 복원에서 이전 스크롤 위치(예: 명예의 전당 하단)를 되살리는 것을 막으려고, `<head>` 인라인 스크립트에서 `history.scrollRestoration = 'manual'`을 걸고 `js/main.js` 첫머리의 `startAtTop()`이 `DOMContentLoaded`·`load`·`pageshow` 뒤 약 3초간 `window.scrollTo(0, 0)`을 다시 보장합니다(사용자가 화면을 먼지만 정지). `#honor` 같은 해시로 들어온 경우에는 그 섹션으로 정상 이동하고, 네비게이션 앵커 이동도 그대로 동작합니다.
 - `prefers-reduced-motion`에서는 스크롤 애니메이션 없이 모든 장면이 정적으로 표시됩니다.
 - 캐러셀은 네이티브 가로 스크롤 + scroll-snap이라 터치 스와이프가 그대로 됩니다. 키보드 ←/→, Home/End도 됩니다.

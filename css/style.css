@@ -29,6 +29,9 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 부팅 중(첫 진입·새로고침)에는 부드러운 스크롤을 끄고 즉시 맨 위로 올린다. js/main.js가 끝나면 해제. */
+html.start-at-top { scroll-behavior: auto; }
+
 body {
   margin: 0;
   background: var(--bg);

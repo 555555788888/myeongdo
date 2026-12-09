@@ -13,6 +13,65 @@
 
   var root = document.documentElement;
 
+  /* ------------------------------------------------------- start at the top
+     iOS Safari(그리고 데스크톱 새로고침)는 이전에 보던 스크롤 위치를 되살려서
+     명예의 전당 하단부터 열리는 일이 있다. 해시로 들어오지 않았다면 페이지가
+     안정될 때까지(폰트·이미지 로드, 주소창 정리 이후까지) scrollY = 0을 보장한다.
+     사용자가 먼저 화면을 만지면 바로 멈춘다. */
+  (function startAtTop() {
+    if (window.location.hash) { root.classList.remove('start-at-top'); return; }
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+    var stopped = false;
+    var cancelled = false;
+    var timers = [];
+    var delays = [0, 60, 180, 400, 800, 1400, 2200, 3000];
+
+    function toTop() {
+      if (stopped) return;
+      if (window.pageYOffset !== 0 || (window.scrollY || 0) !== 0) {
+        window.scrollTo(0, 0);
+        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      }
+    }
+
+    function release() {
+      root.classList.remove('start-at-top');
+    }
+
+    function run(force) {
+      if (cancelled && !force) return;
+      stopped = false;
+      timers.forEach(clearTimeout);
+      timers = [];
+      toTop();
+      delays.forEach(function (d) { timers.push(window.setTimeout(toTop, d)); });
+      timers.push(window.setTimeout(release, delays[delays.length - 1] + 120));
+    }
+
+    function stop() {
+      cancelled = true;
+      stopped = true;
+      timers.forEach(clearTimeout);
+      timers = [];
+      release();
+    }
+
+    ['touchstart', 'pointerdown', 'mousedown', 'wheel', 'keydown'].forEach(function (t) {
+      window.addEventListener(t, stop, { passive: true });
+    });
+    window.addEventListener('hashchange', stop);
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(false); });
+    else run(false);
+    window.addEventListener('load', function () { run(false); });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      cancelled = false;
+      run(true);
+    });
+  })();
+
   /* ---------------------------------------------------------------- reveal */
   var revealIO = null;
   if ('IntersectionObserver' in window && !reduceMotion) {
