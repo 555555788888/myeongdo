@@ -576,7 +576,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .chip:hover { border-color: rgba(12, 27, 20, 0.32); color: var(--paper-ink); }
 .chip.is-on { background: var(--paper-ink); border-color: var(--paper-ink); color: var(--paper); }
 
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: clamp(8px, 1.2vw, 16px); }
 .tile {
   position: relative; overflow: hidden; border-radius: 14px;
   background: #e7e4da;
@@ -647,10 +647,11 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   background: linear-gradient(180deg, rgba(6, 16, 12, 0.5) 0%, rgba(6, 16, 12, 0.72) 50%, rgba(6, 16, 12, 0.92) 100%);
 }
 
-/* archive CTA tile — fills the last row */
+/* archive CTA tile — fills the last row at every breakpoint */
 .tile--more {
-  grid-column: span 3;
+  grid-column: span 2;
   aspect-ratio: auto;
+  min-height: 132px;
   background: linear-gradient(160deg, #103023 0%, #0a1a13 72%);
   color: #f2f0ea;
 }

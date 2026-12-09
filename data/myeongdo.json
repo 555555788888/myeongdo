@@ -16,12 +16,12 @@
   },
   "stats": [
     { "value": "2017", "label": "시작한 해" },
-    { "value": "133", "label": "인스타그램 게시물" },
+    { "value": "134", "label": "인스타그램 게시물" },
     { "value": "8", "label": "구성원" },
     { "value": "2027", "label": "10주년" }
   ],
   "numbers": [
-    { "value": 133, "unit": "개", "name": "인스타그램 게시물", "date": "2022 — 2026" },
+    { "value": 134, "unit": "개", "name": "인스타그램 게시물", "date": "2022 — 2026" },
     { "value": 100000, "unit": "km", "name": "도반떼 주행거리", "date": "2026. 11. 06" },
     { "value": -2000000, "unit": "원", "name": "박도빈 ISA 평가손익", "date": "2026. 11. 17" },
     { "value": 8, "unit": "명", "name": "구성원", "date": "2017 — 2027" }
@@ -37,6 +37,17 @@
     { "name": "서한별", "role": "운영위원", "meta": "텐션 · 마무리", "line": "서하준으로도 불려요." }
   ],
   "latestPosts": [
+    {
+      "id": "DgtezlqTDgI",
+      "url": "https://www.instagram.com/reel/DgtezlqTDgI/",
+      "date": "2026-12-09",
+      "time": "11:14",
+      "type": "reel",
+      "title": "명도 창립 10주년 기념 초특별 한정판 포스터",
+      "captionSummary": "2017 – 2027 · 8명 전원 생존 · 133개의 추이 · 명도 10년 연표와 10대 원칙을 한 장에 담은 10주년 포스터",
+      "category": "notice",
+      "image": "assets/archive/10th-poster.jpg"
+    },
     {
       "id": "DgtWKbJEn5u",
       "url": "https://www.instagram.com/p/DgtWKbJEn5u/",
@@ -55,7 +66,7 @@
     }
   ],
   "sources": {
-    "instagram": "게시물 133개·날짜·캡션은 2026-12-09 @myeongdo_official 기준",
+    "instagram": "게시물 134개·날짜·캡션은 2026-12-09 @myeongdo_official 기준",
     "logo": "2026년 공모전 선정 공식 로고 4종"
   }
 }
