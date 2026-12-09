@@ -15,28 +15,39 @@
 
   /* ------------------------------------------------------- start at the top
      iOS Safari(그리고 데스크톱 새로고침)는 이전에 보던 스크롤 위치를 되살려서
-     명예의 전당 하단부터 열리는 일이 있다. 해시로 들어오지 않았다면 페이지가
-     안정될 때까지(폰트·이미지 로드, 주소창 정리 이후까지) scrollY = 0을 보장한다.
-     사용자가 먼저 화면을 만지면 바로 멈춘다. */
+     명예의 전당 하단부터 열리는 일이 있다. 그래서
+       · 해시 없이 들어오면 → 페이지가 안정될 때까지(폰트·이미지 로드 이후까지) scrollY = 0
+       · #honor 같은 해시로 들어오면 → 그 섹션 자리(원래 앵커 동작)
+     를 보장한다. history.scrollRestoration = 'manual' 때문에 브라우저가 해시 위치도
+     복원하지 않으므로 해시 이동은 직접 처리한다. 사용자가 먼저 화면을 만지면 멈춘다. */
   (function startAtTop() {
-    if (window.location.hash) { root.classList.remove('start-at-top'); return; }
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+    var hashTarget = null;
+    if (window.location.hash) {
+      try { hashTarget = document.querySelector(window.location.hash); } catch (err) { hashTarget = null; }
+      if (!hashTarget) { root.classList.remove('start-at-top'); return; }   // 없는 해시 → 맨 위
+    }
 
     var stopped = false;
     var cancelled = false;
     var timers = [];
     var delays = [0, 60, 180, 400, 800, 1400, 2200, 3000];
 
-    function toTop() {
+    function jumpTo(y) {
+      y = Math.max(0, Math.round(y));
+      if (Math.abs((window.pageYOffset || 0) - y) < 8) return;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, y);
+      if (document.scrollingElement) document.scrollingElement.scrollTop = y;
+      requestAnimationFrame(function () { root.style.removeProperty('scroll-behavior'); });
+    }
+
+    function place() {
       if (stopped) return;
-      if (window.pageYOffset !== 0 || (window.scrollY || 0) !== 0) {
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, 0);
-        if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
-        requestAnimationFrame(function () {
-          if ((window.pageYOffset || 0) === 0) root.style.removeProperty('scroll-behavior');
-        });
-      }
+      if (!hashTarget) { jumpTo(0); return; }
+      var gap = parseFloat(window.getComputedStyle(hashTarget).scrollMarginTop) || 0;
+      jumpTo(hashTarget.getBoundingClientRect().top + (window.pageYOffset || 0) - gap);
     }
 
     function release() {
@@ -48,8 +59,8 @@
       stopped = false;
       timers.forEach(clearTimeout);
       timers = [];
-      toTop();
-      delays.forEach(function (d) { timers.push(window.setTimeout(toTop, d)); });
+      place();
+      delays.forEach(function (d) { timers.push(window.setTimeout(place, d)); });
       timers.push(window.setTimeout(release, delays[delays.length - 1] + 120));
     }
 
