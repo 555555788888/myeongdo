@@ -6,21 +6,22 @@
   "littly": "https://litt.ly/myeongdo_official",
   "founded": 2017,
   "anniversary": { "year": 2027, "ordinal": 10, "label": "10TH ANNIVERSARY" },
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "upcoming": {
     "title": "2026 겨울엠티",
     "date": "2026-12-11/2026-12-12",
     "display": "2026. 12. 11 — 12",
+    "place": "경주 블랑 스파펜션",
     "state": "진행 예정"
   },
   "stats": [
     { "value": "2017", "label": "시작한 해" },
-    { "value": "131", "label": "인스타그램 게시물" },
+    { "value": "133", "label": "인스타그램 게시물" },
     { "value": "8", "label": "구성원" },
     { "value": "2027", "label": "10주년" }
   ],
   "numbers": [
-    { "value": 131, "unit": "개", "name": "인스타그램 게시물", "date": "2022 — 2026" },
+    { "value": 133, "unit": "개", "name": "인스타그램 게시물", "date": "2022 — 2026" },
     { "value": 100000, "unit": "km", "name": "도반떼 주행거리", "date": "2026. 11. 06" },
     { "value": -2000000, "unit": "원", "name": "박도빈 ISA 평가손익", "date": "2026. 11. 17" },
     { "value": 8, "unit": "명", "name": "구성원", "date": "2017 — 2027" }
@@ -35,8 +36,26 @@
     { "name": "송준민", "role": "운영위원", "meta": "사진 · 편집", "line": "안 찍힌 게 없는 사람." },
     { "name": "서한별", "role": "운영위원", "meta": "텐션 · 마무리", "line": "서하준으로도 불려요." }
   ],
+  "latestPosts": [
+    {
+      "id": "DgtWKbJEn5u",
+      "url": "https://www.instagram.com/p/DgtWKbJEn5u/",
+      "date": "2026-12-09",
+      "title": "2026 겨울엠티 일정 공개",
+      "captionSummary": "12. 11–12, 경주 블랑 스파펜션. 10주년 전야제 · 박도빈 입대 축하 · 2027 신년 맞이",
+      "category": "mt"
+    },
+    {
+      "id": "DgtT4LKEiKz",
+      "url": "https://www.instagram.com/p/DgtT4LKEiKz/",
+      "date": "2026-12-09",
+      "title": "공식 홈페이지 오픈",
+      "captionSummary": "2017 — 2027 · 10TH ANNIVERSARY, 프로필 링크로 공식 홈페이지 공개",
+      "category": "notice"
+    }
+  ],
   "sources": {
-    "instagram": "게시물 131개·날짜·캡션은 2026-12-08 @myeongdo_official 기준",
+    "instagram": "게시물 133개·날짜·캡션은 2026-12-09 @myeongdo_official 기준",
     "logo": "2026년 공모전 선정 공식 로고 4종"
   }
 }

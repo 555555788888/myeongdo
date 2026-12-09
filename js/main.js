@@ -255,6 +255,7 @@
     var bar = $('#hlBar');
     var nowEl = $('#hlNow');
     var totalEl = $('#hlTotal');
+    cards.forEach(function (card, i) { card.setAttribute('aria-label', (i + 1) + ' / ' + cards.length); });
     if (totalEl) totalEl.textContent = String(cards.length).padStart(2, '0');
 
     function stepSize() {
