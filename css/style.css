@@ -549,11 +549,11 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .plaque__tag {
   position: relative; z-index: 4;
   display: block;
-  font-size: clamp(7.5px, 0.68vw, 9px);
+  font-size: clamp(8.5px, 0.74vw, 10px);
   font-weight: 600;
-  letter-spacing: 0.26em; text-indent: 0.26em;
+  letter-spacing: 0.24em; text-indent: 0.24em;
   line-height: 1;
-  color: rgba(34, 20, 3, 0.82);
+  color: rgba(30, 18, 2, 0.86);
   text-shadow: 0 1px 0 rgba(255, 246, 228, 0.22);
 }
 
