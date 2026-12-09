@@ -553,8 +553,8 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   font-weight: 600;
   letter-spacing: 0.26em; text-indent: 0.26em;
   line-height: 1;
-  color: rgba(42, 26, 6, 0.74);
-  text-shadow: 0 1px 0 rgba(255, 246, 228, 0.34);
+  color: rgba(34, 20, 3, 0.82);
+  text-shadow: 0 1px 0 rgba(255, 246, 228, 0.22);
 }
 
 @media (hover: hover) {
