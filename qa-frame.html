@@ -12,11 +12,18 @@ var w = parseInt(p.get('w') || '1440', 10);
 var h = parseInt(p.get('h') || '900', 10);
 var y = parseInt(p.get('y') || '0', 10);
 var f = document.createElement('iframe');
-f.src = './index.html#honor';
+f.src = './index.html';
 f.width = w;
 f.height = h;
 f.addEventListener('load', function () {
-  try { f.contentWindow.scrollBy(0, y); } catch (e) {}
+  setTimeout(function () {
+    try {
+      var d = f.contentDocument, win = f.contentWindow;
+      var el = d.getElementById('honor');
+      var top = el.getBoundingClientRect().top + win.scrollY;
+      win.scrollTo(0, top - 64 + y);
+    } catch (e) { document.title = 'ERR ' + e.message; }
+  }, 350);
 });
 document.body.appendChild(f);
 </script>
