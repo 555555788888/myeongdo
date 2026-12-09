@@ -448,7 +448,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 /* ==========================================================================
    SECTION HEAD (shared)
    ========================================================================== */
-.head { padding: clamp(80px, 11vw, 150px) 0 clamp(34px, 5vw, 56px); }
+.head { padding: clamp(68px, 8.5vw, 120px) 0 clamp(32px, 4.6vw, 52px); }
 .head h2 { font-size: clamp(38px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; margin-top: 12px; }
 .head__desc { margin-top: 16px; font-size: clamp(13.5px, 1.3vw, 16px); color: var(--ink-dim); max-width: 52ch; }
 
@@ -646,6 +646,24 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   background: linear-gradient(180deg, rgba(6, 16, 12, 0.5) 0%, rgba(6, 16, 12, 0.72) 50%, rgba(6, 16, 12, 0.92) 100%);
 }
 
+/* archive CTA tile — fills the last row */
+.tile--more {
+  grid-column: span 3;
+  aspect-ratio: auto;
+  background: linear-gradient(160deg, #103023 0%, #0a1a13 72%);
+  color: #f2f0ea;
+}
+.tile--more > a {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 8px; padding: clamp(20px, 2.4vw, 32px); height: 100%; position: relative;
+}
+.tile--more .tile__more-mark { width: 38px; height: 22px; color: #f2f0ea; opacity: 0.9; }
+.tile__more-title { font-size: clamp(17px, 1.6vw, 21px); font-weight: 700; letter-spacing: -0.03em; }
+.tile__more-handle { font-size: 12px; color: rgba(242, 240, 234, 0.58); letter-spacing: 0.04em; }
+.tile--more .tile__more-arrow { position: absolute; right: clamp(20px, 2.4vw, 32px); top: 50%; width: 22px; height: 22px; transform: translateY(-50%); transition: transform 0.3s var(--ease); }
+.tile--more:hover .tile__more-arrow { transform: translateY(-50%) translateX(4px); }
+@media (max-width: 734px) { .tile--more { grid-column: span 2; } }
+
 /* ==========================================================================
    BAND
    ========================================================================== */
@@ -654,7 +672,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 .band__overlay {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  background: linear-gradient(180deg, rgba(5, 14, 10, 0.42), rgba(5, 14, 10, 0.12) 45%, rgba(5, 14, 10, 0.78));
+  background: linear-gradient(180deg, rgba(5, 14, 10, 0.55), rgba(5, 14, 10, 0.34) 45%, rgba(5, 14, 10, 0.82));
   text-align: center;
 }
 .band__overlay .eyebrow { color: rgba(242, 240, 234, 0.62); }
@@ -837,6 +855,7 @@ section[id] { scroll-margin-top: 64px; }
 }
 .next-big { font-size: clamp(42px, 4.6vw, 58px); line-height: 1; font-weight: 800; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; color: #f7f5ef; }
 .next-word { margin-top: 10px; font-size: 13px; color: var(--ink-dim); letter-spacing: 0.01em; }
+.next-place { margin-top: 3px; font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em; }
 
 @media (hover: none) {
   .tile figcaption { opacity: 1; transform: none; }
