@@ -30,8 +30,12 @@
     function toTop() {
       if (stopped) return;
       if (window.pageYOffset !== 0 || (window.scrollY || 0) !== 0) {
+        root.style.scrollBehavior = 'auto';
         window.scrollTo(0, 0);
         if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+        requestAnimationFrame(function () {
+          if ((window.pageYOffset || 0) === 0) root.style.removeProperty('scroll-behavior');
+        });
       }
     }
 
@@ -70,6 +74,8 @@
       cancelled = false;
       run(true);
     });
+    // 어떤 이유로 예약이 지워져도 부팅 클래스가 남지 않게 하는 마지막 방어선
+    window.setTimeout(release, 5000);
   })();
 
   /* ---------------------------------------------------------------- reveal */
