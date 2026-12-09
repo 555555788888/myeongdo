@@ -10,10 +10,14 @@
 var p = new URLSearchParams(location.search);
 var w = parseInt(p.get('w') || '1440', 10);
 var h = parseInt(p.get('h') || '900', 10);
+var y = parseInt(p.get('y') || '0', 10);
 var f = document.createElement('iframe');
 f.src = './index.html#honor';
 f.width = w;
 f.height = h;
+f.addEventListener('load', function () {
+  try { f.contentWindow.scrollBy(0, y); } catch (e) {}
+});
 document.body.appendChild(f);
 </script>
 </body>
