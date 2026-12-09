@@ -27,6 +27,9 @@
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
 <link rel="stylesheet" href="./css/style.css">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
@@ -58,6 +61,7 @@
       <span class="nav__name">명도</span>
     </a>
     <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="#honor" data-nav="honor">명예의 전당</a>
       <a href="#ten" data-nav="ten">10주년</a>
       <a href="#story" data-nav="story">숫자</a>
       <a href="#highlights" data-nav="highlights">하이라이트</a>
@@ -80,6 +84,7 @@
 
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="모바일 메뉴">
+    <a href="#honor">명예의 전당</a>
     <a href="#ten">10주년</a>
     <a href="#story">숫자</a>
     <a href="#highlights">하이라이트</a>
@@ -118,6 +123,45 @@
           <span class="hero__ten-unit">TH<br>ANNIVERSARY</span>
         </div>
         <p class="hero__years">2017 — 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HALL OF HONOR ================= -->
+  <section class="honor" id="honor" aria-labelledby="honorTitle">
+    <div class="honor__wall">
+      <span class="honor__led honor__led--l" aria-hidden="true"></span>
+      <span class="honor__led honor__led--r" aria-hidden="true"></span>
+      <span class="honor__led honor__led--t" aria-hidden="true"></span>
+
+      <div class="honor__inner">
+        <header class="honor__head">
+          <svg class="honor__mark" aria-hidden="true"><use href="#mark"></use></svg>
+          <h2 class="honor__title" id="honorTitle">명예의 전당</h2>
+          <p class="honor__en">Wall of Honor</p>
+          <p class="honor__desc">명도의 지난 10년과 다가올 시간을 함께 채워 주신 분들입니다.</p>
+        </header>
+
+        <div class="honor__frame">
+          <ul class="plaques">
+            <li class="plaque"><span class="plaque__name">김기륜</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">박도빈</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">윤근</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">김우진</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">백승빈</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">송준민</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">김석현</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><span class="plaque__name">서한별</span><span class="plaque__tag">구성원</span></li>
+
+            <li class="plaque"><span class="plaque__name">(주)부창비계</span><span class="plaque__tag">후원</span></li>
+            <li class="plaque"><span class="plaque__name">텐퍼센트커피 포항청림동해점</span><span class="plaque__tag">후원</span></li>
+            <li class="plaque"><span class="plaque__name">박도빈 모친</span><span class="plaque__tag">후원</span></li>
+            <li class="plaque"><span class="plaque__name">도드람한돈</span><span class="plaque__tag">후원</span></li>
+            <li class="plaque"><span class="plaque__name">김성연</span><span class="plaque__tag">후원</span></li>
+          </ul>
+        </div>
+
+        <p class="honor__foot"><span>MYEONGDO</span><span class="honor__foot-line" aria-hidden="true"></span><span>2017 — 2027</span></p>
       </div>
     </div>
   </section>
@@ -868,6 +912,7 @@
         <span>명도</span>
       </a>
       <nav class="footer__nav" aria-label="푸터 메뉴">
+        <a href="#honor">명예의 전당</a>
         <a href="#ten">10주년</a>
         <a href="#archive">아카이브</a>
         <a href="#members">구성원</a>
