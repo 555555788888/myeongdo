@@ -99,7 +99,7 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
   }
 
-  var revealTargets = $$('.head, .spec, .member, .statement__quote, .statement__meta, .faq__item, .brand__stage, .band__overlay, .closing__mark, .closing h2, .closing__line, .closing__cta, .honor__head, .honor__frame');
+  var revealTargets = $$('.head, .spec, .member, .statement__quote, .statement__meta, .faq__item, .brand__stage, .band__overlay, .closing__mark, .closing h2, .closing__line, .closing__cta, .honor__head, .honor__frame, .anniv__inner');
   revealTargets.forEach(function (el, i) {
     el.classList.add('reveal');
     el.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms';
