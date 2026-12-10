@@ -364,7 +364,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: clamp(76px, 12vh, 152px) var(--pad) clamp(80px, 13vh, 164px);
+  padding: clamp(76px, 12vh, 152px) 0 clamp(80px, 13vh, 164px);
   /* 히어로 끝(#050f0a)과 명예의 전당 위쪽 사이에서 경계선이 보이지 않도록
      섹션 안쪽 가운데에서만 은은하게 밝아지고 위·아래 끝은 배경색으로 돌아간다. */
   background:
