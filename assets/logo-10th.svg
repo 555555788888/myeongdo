@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118.7 314 786.6 396" width="787" height="396" role="img" aria-label="명도 10주년 기념 로고">
+  <!-- 명도 10주년 기념 로고 (downloads/myeongdo-10th-pfp-v5/pfp5-grad-transparent.svg 과 같은 그림).
+       웹에서 여백 없이 배치하려고 1024 정사각 캔버스 대신 마크 영역만 viewBox로 잘라 쓴다. -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.95" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#F0D3A0"/>
+      <stop offset="0.45" stop-color="#E1BA6B"/>
+      <stop offset="1" stop-color="#CB9D56"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(118.700 314.000) scale(0.9)">
+      <path fill="url(#gold)" d="M104.00 440.00 L104.00 88.00 0.00 192.00 0.00 104.00 104.00 0.00 208.00 0.00 208.00 440.00 Z"/>
+      <path fill="url(#gold)" d="M246.00 0.00 L497.00 0.00 567.00 67.00 567.00 354.00 477.00 440.00 246.00 440.00 246.00 336.00 454.00 336.00 454.00 103.00 246.00 103.00 Z"/>
+      <path fill="#F2F0EA" d="M567.00 0.00 L874.00 0.00 874.00 103.00 567.00 103.00 Z"/>
+      <path fill="#F2F0EA" d="M567.00 335.00 L874.00 335.00 874.00 440.00 567.00 440.00 Z"/>
+  </g>
+</svg>
