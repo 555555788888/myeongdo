@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./css/style.css?v=20261221c">
+<link rel="stylesheet" href="./css/style.css?v=20261221d">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -124,39 +124,61 @@
         </div>
       </div>
       <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__dust" id="heroDust" aria-hidden="true"></canvas>
+      <div class="hero__cursor" id="heroCursor" aria-hidden="true"></div>
       <div class="hero__grain" aria-hidden="true"></div>
 
       <div class="hero__scene hero__scene--intro" data-scene="intro">
         <p class="hero__eyebrow">2017 — 2027 · 10TH ANNIVERSARY</p>
-        <svg class="hero__mark" viewBox="0 0 770 440" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="mark-burst-grad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#b7f2d3" stop-opacity="0.6"/>
-              <stop offset="45%" stop-color="#4aa87c" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#4aa87c" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="mark-sweep-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#0a2a1c" stop-opacity="0"/>
-              <stop offset="18%" stop-color="#0a2a1c" stop-opacity="0.22"/>
-              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75"/>
-              <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
-              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.35"/>
-              <stop offset="82%" stop-color="#0a2a1c" stop-opacity="0.2"/>
-              <stop offset="100%" stop-color="#0a2a1c" stop-opacity="0"/>
-            </linearGradient>
-            <!-- 공식 #mark path와 똑같은 단일 통합 도형. ㅁ·ㄷ을 두 파츠로 나누지 않아 접합부에 이음새가 없다. -->
-            <clipPath id="mark-sweep-clip">
-              <path clip-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
-            </clipPath>
-          </defs>
-          <circle class="hero__mark-burst" cx="385" cy="220" r="330" fill="url(#mark-burst-grad)"/>
-          <path class="hero__mark-line hero__mark-line--outer" pathLength="1" fill="none" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z"/>
-          <path class="hero__mark-line hero__mark-line--hole" pathLength="1" fill="none" d="M104 103H350V336H104Z"/>
-          <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
-          <g class="hero__mark-sweep-clip" clip-path="url(#mark-sweep-clip)" aria-hidden="true">
-            <polygon class="hero__mark-sweep" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-grad)"/>
-          </g>
-        </svg>
+        <div class="hero__mark-wrap">
+          <div class="hero__orbit" aria-hidden="true">
+            <span class="hero__aura"></span>
+            <span class="hero__ring hero__ring--outer"></span>
+            <span class="hero__ring hero__ring--mid"></span>
+            <span class="hero__ring hero__ring--inner"></span>
+            <span class="hero__dot hero__dot--a"></span>
+            <span class="hero__dot hero__dot--b"></span>
+          </div>
+          <svg class="hero__mark" viewBox="0 0 770 440" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="mark-burst-grad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#b7f2d3" stop-opacity="0.6"/>
+                <stop offset="45%" stop-color="#4aa87c" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#4aa87c" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mark-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0a2a1c" stop-opacity="0"/>
+                <stop offset="18%" stop-color="#0a2a1c" stop-opacity="0.22"/>
+                <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75"/>
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="62%" stop-color="#ffffff" stop-opacity="0.35"/>
+                <stop offset="82%" stop-color="#0a2a1c" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#0a2a1c" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="mark-sweep-gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#E0B868" stop-opacity="0"/>
+                <stop offset="20%" stop-color="#E0B868" stop-opacity="0.28"/>
+                <stop offset="40%" stop-color="#FFF3D2" stop-opacity="0.86"/>
+                <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+                <stop offset="60%" stop-color="#FFE6B0" stop-opacity="0.82"/>
+                <stop offset="80%" stop-color="#E0B868" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#E0B868" stop-opacity="0"/>
+              </linearGradient>
+              <!-- 공식 #mark path와 똑같은 단일 통합 도형. ㅁ·ㄷ을 두 파츠로 나누지 않아 접합부에 이음새가 없다. -->
+              <clipPath id="mark-sweep-clip">
+                <path clip-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
+              </clipPath>
+            </defs>
+            <circle class="hero__mark-burst" cx="385" cy="220" r="330" fill="url(#mark-burst-grad)"/>
+            <path class="hero__mark-line hero__mark-line--outer" pathLength="1" fill="none" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z"/>
+            <path class="hero__mark-line hero__mark-line--hole" pathLength="1" fill="none" d="M104 103H350V336H104Z"/>
+            <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
+            <g class="hero__mark-sweep-clip" clip-path="url(#mark-sweep-clip)" aria-hidden="true">
+              <polygon class="hero__mark-sweep" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-grad)"/>
+              <polygon class="hero__mark-sweep hero__mark-sweep--loop" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-gold)"/>
+            </g>
+          </svg>
+        </div>
         <h1 class="hero__title"><span class="hero__char hero__char--myeong">명</span><span class="hero__char hero__char--do">도</span></h1>
         <p class="hero__handle">MYEONGDO · @myeongdo_official</p>
       </div>
@@ -175,12 +197,20 @@
   <!-- ================= 10TH ANNIVERSARY LOGO ================= -->
   <section class="anniv" id="anniversary-logo" aria-labelledby="annivTitle">
     <div class="anniv__glow" aria-hidden="true"></div>
+    <div class="anniv__rays" aria-hidden="true"></div>
     <div class="anniv__grain" aria-hidden="true"></div>
 
     <div class="wrap anniv__inner">
       <h2 class="anniv__label" id="annivTitle">10TH ANNIVERSARY · 2017 — 2027</h2>
 
       <figure class="anniv__mark">
+        <span class="anniv__halo" aria-hidden="true"></span>
+        <span class="anniv__frame" aria-hidden="true">
+          <i class="anniv__corner anniv__corner--tl"></i>
+          <i class="anniv__corner anniv__corner--tr"></i>
+          <i class="anniv__corner anniv__corner--bl"></i>
+          <i class="anniv__corner anniv__corner--br"></i>
+        </span>
         <img src="./assets/logo-10th.svg" width="787" height="396" loading="lazy" decoding="async"
              alt="명도 10주년 기념 로고 — 왼쪽 10은 금색, ㄷ은 오프화이트">
       </figure>
@@ -206,28 +236,28 @@
 
         <div class="honor__frame">
           <ul class="plaques">
-            <li class="plaque"><span class="plaque__name">김기륜</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">박도빈</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">윤  근</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">김우진</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">백승빈</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">송준민</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">김석현</span><span class="plaque__tag">구성원</span></li>
-            <li class="plaque"><span class="plaque__name">서한별</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">김기륜</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">박도빈</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">윤  근</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">김우진</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">백승빈</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">송준민</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">김석현</span><span class="plaque__tag">구성원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">서한별</span><span class="plaque__tag">구성원</span></li>
 
-            <li class="plaque"><span class="plaque__name">(주)부창비계</span><span class="plaque__tag">후 원</span></li>
-            <li class="plaque"><span class="plaque__name">텐퍼센트커피 포항청림동해점</span><span class="plaque__tag">후 원</span></li>
-            <li class="plaque"><span class="plaque__name">박도빈 모친</span><span class="plaque__tag">후 원</span></li>
-            <li class="plaque"><span class="plaque__name">도드람한돈</span><span class="plaque__tag">후 원</span></li>
-            <li class="plaque"><span class="plaque__name">김성연</span><span class="plaque__tag">후 원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">(주)부창비계</span><span class="plaque__tag">후 원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">텐퍼센트커피 포항청림동해점</span><span class="plaque__tag">후 원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">박도빈 모친</span><span class="plaque__tag">후 원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">도드람한돈</span><span class="plaque__tag">후 원</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">김성연</span><span class="plaque__tag">후 원</span></li>
 
-            <li class="plaque"><span class="plaque__name">국민대학교 FWD</span><span class="plaque__tag">제휴업체</span></li>
-            <li class="plaque"><span class="plaque__name">부경대학교 환경설비연구실</span><span class="plaque__tag">제휴업체</span></li>
-            <li class="plaque"><span class="plaque__name">두산에너빌리티</span><span class="plaque__tag">제휴업체</span></li>
-            <li class="plaque"><span class="plaque__name">경북입암초등학교</span><span class="plaque__tag">제휴업체</span></li>
-            <li class="plaque"><span class="plaque__name">(주)엘앤에프</span><span class="plaque__tag">제휴업체</span></li>
-            <li class="plaque"><span class="plaque__name">김의서</span><span class="plaque__tag">1호 팬</span></li>
-            <li class="plaque"><span class="plaque__name">박지향</span><span class="plaque__tag">2호 팬</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">국민대학교 FWD</span><span class="plaque__tag">제휴업체</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">부경대학교 환경설비연구실</span><span class="plaque__tag">제휴업체</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">두산에너빌리티</span><span class="plaque__tag">제휴업체</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">경북입암초등학교</span><span class="plaque__tag">제휴업체</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">(주)엘앤에프</span><span class="plaque__tag">제휴업체</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">김의서</span><span class="plaque__tag">1호 팬</span></li>
+            <li class="plaque"><i class="plaque__sheen" aria-hidden="true"></i><span class="plaque__name">박지향</span><span class="plaque__tag">2호 팬</span></li>
           </ul>
         </div>
 
@@ -1128,6 +1158,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261221c" defer></script>
+<script src="./js/main.js?v=20261221d" defer></script>
 </body>
 </html>

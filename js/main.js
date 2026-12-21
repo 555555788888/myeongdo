@@ -99,19 +99,46 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
   }
 
-  var revealTargets = $$('.head, .spec, .member, .statement__quote, .statement__meta, .faq__item, .brand__stage, .band__overlay, .closing__mark, .closing h2, .closing__line, .closing__cta, .honor__head, .honor__frame, .anniv__inner');
+  var revealTargets = $$('.head, .spec, .statement__quote, .statement__meta, .faq__item, .brand__stage, .band__overlay, .closing__mark, .closing h2, .closing__line, .closing__cta, .honor__head, .honor__frame');
   revealTargets.forEach(function (el, i) {
     el.classList.add('reveal');
     el.style.transitionDelay = (Math.min(i, 6) * 40) + 'ms';
     if (revealIO) revealIO.observe(el); else el.classList.add('is-in');
   });
 
+  /* ------------------------------------------- 10주년 로고 섹션 시네마틱 리빌 */
+  var annivSection = $('.anniv');
+  if (annivSection) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      annivSection.classList.add('is-in');
+    } else {
+      var annivIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { annivSection.classList.add('is-in'); annivIO.disconnect(); }
+        });
+      }, { threshold: 0.22 });
+      annivIO.observe(annivSection);
+      var ar = annivSection.getBoundingClientRect();
+      if (ar.top < window.innerHeight * 0.85 && ar.bottom > 0) annivSection.classList.add('is-in');
+    }
+  }
+
   /* ------------------------------------------------------- hall of honor */
   var plaques = $$('.plaque');
   if (plaques.length) {
-    plaques.forEach(function (p, i) {
-      p.style.setProperty('--d', (Math.min(i, 9) * 55) + 'ms');
-    });
+    var applyPlaqueTiming = function () {
+      var firstTop = plaques[0].offsetTop, cols = 0;
+      for (var k = 0; k < plaques.length; k++) {
+        if (Math.abs(plaques[k].offsetTop - firstTop) < 4) cols++; else break;
+      }
+      if (!cols) cols = 5;
+      plaques.forEach(function (p, i) {
+        p.style.setProperty('--d', ((i % cols) * 80 + Math.floor(i / cols) * 45) + 'ms');
+        p.style.setProperty('--sheen-d', ((i * 430) % 5200) + 'ms');
+      });
+    };
+    applyPlaqueTiming();
+    window.addEventListener('resize', applyPlaqueTiming, { passive: true });
     if (revealIO) {
       var plaqueIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -211,6 +238,136 @@
     hero.style.setProperty('--spot-o', (1 - 0.35 * p).toFixed(3));
   }
 
+  /* ------------------------------------------------- hero ambient FX
+     골드 더스트 캔버스 + 데스크톱 마우스 앰비언트 글로우.
+     prefers-reduced-motion이면 전부 동작하지 않는다(정적 화면). */
+  var heroDust = $('#heroDust');
+  var heroCursor = $('#heroCursor');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var heroVisible = true;
+  var cursorX = 0, cursorY = 0, cursorTX = 0, cursorTY = 0, cursorReady = false;
+
+  if (hero && heroSticky && !reduceMotion) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.02 }).observe(hero);
+    }
+
+    if (finePointer && heroCursor) {
+      window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = heroSticky.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        cursorTX = e.clientX - r.left;
+        cursorTY = e.clientY - r.top;
+        if (!cursorReady) { cursorX = cursorTX; cursorY = cursorTY; cursorReady = true; }
+        heroSticky.style.setProperty('--cur-o', '1');
+      }, { passive: true });
+      document.addEventListener('pointerleave', function () { heroSticky.style.setProperty('--cur-o', '0'); });
+      window.addEventListener('blur', function () { heroSticky.style.setProperty('--cur-o', '0'); });
+    }
+
+    if (heroDust && heroDust.getContext) {
+      var dustCtx = heroDust.getContext('2d');
+      var dustW = 0, dustH = 0, dustParticles = [], dustLast = 0, dustSprites = [];
+
+      var makeDustSprite = function (rgb) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 64;
+        var g = c.getContext('2d');
+        var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grd.addColorStop(0, 'rgba(255, 251, 238, 0.95)');
+        grd.addColorStop(0.22, 'rgba(' + rgb + ', 0.85)');
+        grd.addColorStop(0.55, 'rgba(' + rgb + ', 0.26)');
+        grd.addColorStop(1, 'rgba(' + rgb + ', 0)');
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 64, 64);
+        return c;
+      };
+      dustSprites = [makeDustSprite('238, 200, 126'), makeDustSprite('146, 220, 180')];
+
+      var buildDust = function () {
+        var count = Math.round(clamp((dustW * dustH) / 14500, 24, 88));
+        dustParticles = [];
+        for (var i = 0; i < count; i++) {
+          var emerald = Math.random() < 0.18;
+          var depth = 0.45 + Math.random() * 0.55;
+          dustParticles.push({
+            x: Math.random() * dustW,
+            y: Math.random() * dustH,
+            r: (0.7 + Math.random() * 1.9) * (0.72 + depth * 0.4),
+            vy: -(3 + Math.random() * 9) * depth,
+            sway: 3 + Math.random() * 9,
+            swaySpeed: 0.15 + Math.random() * 0.35,
+            tw: 0.35 + Math.random() * 0.9,
+            phase: Math.random() * Math.PI * 2,
+            a: 0.22 + Math.random() * 0.5,
+            depth: depth,
+            sprite: emerald ? dustSprites[1] : dustSprites[0]
+          });
+        }
+      };
+
+      var resizeDust = function () {
+        if (!heroSticky) return;
+        var rect = heroSticky.getBoundingClientRect();
+        dustW = Math.max(1, Math.round(rect.width));
+        dustH = Math.max(1, Math.round(rect.height));
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroDust.width = Math.round(dustW * dpr);
+        heroDust.height = Math.round(dustH * dpr);
+        dustCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildDust();
+      };
+
+      var dustTick = function (ts) {
+        requestAnimationFrame(dustTick);
+        if (!heroVisible || document.hidden) { dustLast = ts; return; }
+        if (!dustLast) dustLast = ts;
+        var dt = Math.min(0.05, (ts - dustLast) / 1000);
+        dustLast = ts;
+        var t = ts / 1000;
+        dustCtx.clearRect(0, 0, dustW, dustH);
+
+        var parX = 0, parY = 0;
+        if (cursorReady) {
+          cursorX += (cursorTX - cursorX) * Math.min(1, dt * 5.5);
+          cursorY += (cursorTY - cursorY) * Math.min(1, dt * 5.5);
+          heroSticky.style.setProperty('--mx', cursorX.toFixed(1) + 'px');
+          heroSticky.style.setProperty('--my', cursorY.toFixed(1) + 'px');
+          parX = (cursorX / dustW - 0.5) * -46;
+          parY = (cursorY / dustH - 0.5) * -32;
+        }
+
+        for (var i = 0; i < dustParticles.length; i++) {
+          var p = dustParticles[i];
+          p.y += p.vy * dt;
+          p.x += Math.sin(t * p.swaySpeed + p.phase) * p.sway * dt;
+          if (p.y < -12) { p.y = dustH + 12; p.x = Math.random() * dustW; }
+          if (p.x < -12) p.x = dustW + 12;
+          else if (p.x > dustW + 12) p.x = -12;
+          var alpha = p.a * (0.55 + 0.45 * Math.sin(t * p.tw + p.phase));
+          if (alpha <= 0.01) continue;
+          var px = p.x + parX * p.depth;
+          var py = p.y + parY * p.depth;
+          var s = p.r * 2.6;
+          dustCtx.globalAlpha = alpha;
+          dustCtx.drawImage(p.sprite, px - s * 1.6, py - s * 1.6, s * 3.2, s * 3.2);
+        }
+        dustCtx.globalAlpha = 1;
+      };
+
+      resizeDust();
+      requestAnimationFrame(dustTick);
+      var dustResizeT = 0;
+      window.addEventListener('resize', function () {
+        clearTimeout(dustResizeT);
+        dustResizeT = setTimeout(resizeDust, 150);
+      }, { passive: true });
+    }
+  }
+
   /* ----------------------------------------------------------- scroll hint */
   var scrollHint = $('#scrollHint');
   var footer = $('.footer');
@@ -303,11 +460,33 @@
     }
   }
 
+  var numAnimId = 0;
+  function animateNumber(target, format) {
+    if (!numValue) return;
+    var id = ++numAnimId;
+    numValue.textContent = fmt(target, format);
+    fitNumber();
+    if (reduceMotion || !numberSection) return;
+    var nr = numberSection.getBoundingClientRect();
+    if (nr.bottom < 0 || nr.top > window.innerHeight) return; // 화면 밖이면 최종값만
+    var t0 = null, dur = 720;
+    function tick(ts) {
+      if (id !== numAnimId) return;
+      if (t0 === null) t0 = ts;
+      var p = clamp((ts - t0) / dur, 0, 1);
+      var ease = 1 - Math.pow(1 - p, 3);
+      numValue.textContent = fmt(target * ease, format);
+      if (p < 1) requestAnimationFrame(tick);
+      else numValue.textContent = fmt(target, format);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function setNumber(i) {
     var step = numSteps[i];
     if (!step) return;
     numIdx = i;
-    if (numValue) numValue.textContent = fmt(parseFloat(step.getAttribute('data-value')), step.getAttribute('data-format'));
+    if (numValue) animateNumber(parseFloat(step.getAttribute('data-value')), step.getAttribute('data-format'));
     if (numUnit) numUnit.textContent = step.getAttribute('data-unit') || '';
     if (numName) numName.textContent = step.getAttribute('data-name') || '';
     if (numMeter) numMeter.style.width = (((i + 1) / numSteps.length) * 100) + '%';
@@ -339,7 +518,99 @@
     if (i !== numIdx) setNumber(i);
   }
 
-  if (numSteps.length) setNumber(0);
+  if (!reduceMotion && numSteps.length) setNumber(0);
+
+  /* ------------------------------------------------------- spec count-up
+     요약 숫자(2017 · 139 · 8 · 2027)가 뷰포트에 들어오면 ease-out 카운트업. */
+  var specNums = $$('.spec b');
+  if (specNums.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var specItems = specNums.map(function (b) {
+      return {
+        el: b,
+        spec: b.closest('.spec'),
+        text: (b.textContent || '').trim(),
+        end: parseInt((b.textContent || '').replace(/[^\d]/g, ''), 10)
+      };
+    });
+    var specStart = function () {
+      specItems.forEach(function (t, i) {
+        if (isNaN(t.end)) return;
+        var delay = i * 90, dur = 1500, t0 = null;
+        function tick(ts) {
+          if (t0 === null) t0 = ts + delay;
+          var p = clamp((ts - t0) / dur, 0, 1);
+          var ease = 1 - Math.pow(1 - p, 3);
+          t.el.textContent = String(Math.round(t.end * ease));
+          if (p < 1) requestAnimationFrame(tick);
+          else {
+            t.el.textContent = t.text;
+            if (t.spec) t.spec.classList.add('is-counted');
+          }
+        }
+        requestAnimationFrame(tick);
+      });
+    };
+    var specSection = $('.specs');
+    if (specSection) {
+      var specIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { specStart(); specIO.disconnect(); }
+        });
+      }, { threshold: 0.3 });
+      specIO.observe(specSection);
+    }
+  }
+
+  /* --------------------------------------- staggered reveal: cards · tiles · members */
+  function observeStagger(items, delayFn) {
+    if (!items.length) return;
+    items.forEach(function (el, i) {
+      el.classList.add('reveal-card');
+      el.style.setProperty('--d', (delayFn(i, el) || 0) + 'ms');
+    });
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+  function columnCount(items) {
+    if (!items.length) return 1;
+    var top = items[0].offsetTop, cols = 0;
+    for (var k = 0; k < Math.min(items.length, 8); k++) {
+      if (Math.abs(items[k].offsetTop - top) < 4) cols++; else break;
+    }
+    return cols || 1;
+  }
+
+  var hlCards = $$('.carousel__track .card');
+  observeStagger(hlCards, function (i) { return (i % 4) * 70 + Math.min(Math.floor(i / 4), 2) * 40; });
+
+  var gridTiles = $$('#grid .tile');
+  if (gridTiles.length) {
+    var visibleTiles = function () {
+      return gridTiles.filter(function (t) { return !t.classList.contains('is-hidden'); });
+    };
+    var tileCols = columnCount(visibleTiles());
+    observeStagger(gridTiles, function (i) { return (i % tileCols) * 85; });
+    window.addEventListener('resize', function () {
+      tileCols = columnCount(visibleTiles());
+      gridTiles.forEach(function (el, i) { el.style.setProperty('--d', ((i % tileCols) * 85) + 'ms'); });
+    }, { passive: true });
+  }
+
+  var rosterMembers = $$('.roster .member:not(.member--open)');
+  if (rosterMembers.length) {
+    var memCols = columnCount(rosterMembers);
+    observeStagger(rosterMembers, function (i) {
+      return (i % memCols) * 75 + (Math.floor(i / memCols) > 0 ? 35 : 0);
+    });
+  }
 
   /* ------------------------------------------------------------- carousel */
   var vp = $('#hlViewport');
