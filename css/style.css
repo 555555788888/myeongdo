@@ -384,6 +384,13 @@ html.js .hero__write { animation: hero-write var(--dur, 0.3s) cubic-bezier(0.45,
   from { stroke-dashoffset: 1; }
   to   { stroke-dashoffset: 0; }
 }
+/* 마지막 획이 끝나면 마스크 전체가 채워져, 붓 끝의 둥근 자국 없이 글자 원래 각진 윤곽 그대로 완성된다. */
+.hero__write-cover { opacity: 1; }
+html.js .hero__write-cover { animation: hero-cover 0.24s linear var(--cover-d, 5s) both; }
+@keyframes hero-cover {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
 .hero__title {
   font-size: clamp(80px, min(31vw, 46vh), 440px);
@@ -1710,9 +1717,10 @@ section[id] { scroll-margin-top: 64px; }
   .scrollhint__arrow { animation: none; }
   html.js .hero__eyebrow, html.js .hero__mark, html.js .hero__handle,
   html.js .scrollhint__text, html.js .scrollhint__arrow { animation: none !important; }
-  html.js .hero__write, html.js .hero__mark-sweep { animation: none !important; }
+  html.js .hero__write, html.js .hero__write-cover, html.js .hero__mark-sweep { animation: none !important; }
   html.js .hero__aurora, html.js .hero__beam, html.js .hero__beam--core, html.js .hero__source { animation: none !important; }
   .hero__write { stroke-dashoffset: 0 !important; }
+  .hero__write-cover { opacity: 1 !important; }
   .hero__mark-sweep-clip { display: none; }
   .hero__title-sheen-shift { display: none; }
   .hero__eyebrow, .hero__handle { opacity: 1 !important; transform: none !important; filter: none !important; }
