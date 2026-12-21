@@ -264,7 +264,15 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   width: clamp(76px, 12.5vw, 148px); height: auto; aspect-ratio: 770 / 440;
   color: var(--ink); opacity: 0.96;
   margin-bottom: clamp(18px, 3.4vh, 40px);
+  overflow: visible;
 }
+/* 공식 로고를 ㅁ(왼쪽 고리) · ㄷ(오른쪽) 두 파츠로 나눴다. 두 path를 합치면 원래 #mark path와 같다.
+   각 파츠는 자기 경계 상자 기준으로 찌그러지고 늘어나며, 맞물리는 자리(seam)를 원점으로 튄다. */
+.hero__mark-m, .hero__mark-d { transform-box: fill-box; }
+.hero__mark-m { transform-origin: 100% 50%; }
+.hero__mark-d { transform-origin: 0% 50%; }
+.hero__mark-burst { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; pointer-events: none; }
+
 .hero__title {
   font-size: clamp(80px, min(31vw, 46vh), 440px);
   line-height: 1.1;
@@ -273,9 +281,14 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   font-feature-settings: "ss01" 0;
   margin: 0;
   padding: 0 0 0.06em;
+}
+.hero__char {
+  display: inline-block;
   background: linear-gradient(180deg, #fbfaf6 12%, #e9e7df 58%, #cfcbbf 100%);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
 }
 .hero__handle {
   margin-top: clamp(8px, 2.2vh, 26px);
@@ -283,6 +296,66 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   letter-spacing: 0.28em; text-transform: uppercase;
   color: var(--ink-dim);
 }
+
+/* ------------------------------------------------------- hero intro motion
+   첫 진입 키네틱 모션(레퍼런스: 아마존 로고 Procreate 애니메이션)
+     ⓵ ㅁ·ㄷ 로고 파츠가 양쪽에서 탄성 있게 튀어 들어와 맞물려 합체(mark-*-in → burst)
+     ⓶ 거대한 '명' → '도'가 Squash & Stretch + Elastic overshoot로 순차 등장(char-pop)
+     ⓷ eyebrow → 로고 → 명 → 도 → 핸들 → 하단 스크롤 안내 순으로 리듬을 이어 간다.
+   스크롤 연동(--i-o / --i-y / --i-s)은 그대로 두고 자식 요소만 한 번 재생한다. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes mark-m-in {
+  0%   { opacity: 0; transform: translate(-250px, 46px) rotate(-13deg) scale(0.7, 1.14); }
+  22%  { opacity: 1; transform: translate(30px, -10px) rotate(4deg) scale(0.86, 1.14); }
+  38%  { transform: translate(-14px, 4px) rotate(-1.6deg) scale(1.14, 0.85); }
+  52%  { transform: translate(8px, -2px) rotate(0.8deg) scale(0.94, 1.08); }
+  66%  { transform: translate(-5px, 1px) rotate(-0.5deg) scale(1.05, 0.96); }
+  78%  { transform: translate(2px, 0) rotate(0.2deg) scale(0.97, 1.03); }
+  88%  { transform: translate(-1px, 0) rotate(-0.1deg) scale(1.02, 0.985); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mark-d-in {
+  0%   { opacity: 0; transform: translate(270px, -34px) rotate(11deg) scale(0.72, 1.12); }
+  24%  { opacity: 1; transform: translate(-26px, 6px) rotate(-4deg) scale(0.88, 1.12); }
+  40%  { transform: translate(8px, -2px) rotate(1.4deg) scale(1.1, 0.9); }
+  54%  { transform: translate(-5px, 1px) rotate(-0.6deg) scale(0.95, 1.06); }
+  68%  { transform: translate(2px, 0) rotate(0.3deg) scale(1.04, 0.97); }
+  80%  { transform: translate(-1px, 0) rotate(-0.1deg) scale(0.98, 1.02); }
+  90%  { transform: translate(0.5px, 0) rotate(0) scale(1.01, 0.992); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mark-burst {
+  0%   { opacity: 0; transform: scale(0.5); }
+  28%  { opacity: 0.95; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes char-pop {
+  0%   { opacity: 0; transform: translate3d(0, -18%, 0) scale(0.6, 1.42); }
+  26%  { opacity: 1; transform: translate3d(0, 4%, 0) scale(1.24, 0.74); }
+  42%  { transform: translate3d(0, -3%, 0) scale(0.9, 1.13); }
+  56%  { transform: translate3d(0, 1.6%, 0) scale(1.1, 0.9); }
+  68%  { transform: translate3d(0, -0.8%, 0) scale(0.955, 1.05); }
+  78%  { transform: translate3d(0, 0.4%, 0) scale(1.03, 0.97); }
+  87%  { transform: translate3d(0, -0.15%, 0) scale(0.985, 1.015); }
+  94%  { transform: translate3d(0, 0, 0) scale(1.008, 0.992); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+html.js .hero__eyebrow { animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both; }
+html.js .hero__mark-m { animation: mark-m-in 1s cubic-bezier(0.3, 0.7, 0.3, 1) 0.2s both; }
+html.js .hero__mark-d { animation: mark-d-in 1.05s cubic-bezier(0.3, 0.7, 0.3, 1) 0.45s both; }
+html.js .hero__mark-burst { animation: mark-burst 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s both; }
+html.js .hero__char--myeong { animation: char-pop 1.05s cubic-bezier(0.3, 0.7, 0.3, 1) 1.05s both; }
+html.js .hero__char--do { animation: char-pop 1.05s cubic-bezier(0.3, 0.7, 0.3, 1) 1.32s both; }
+html.js .hero__handle { animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s both; }
+html.js .scrollhint__text { animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 2.15s both; }
+html.js .scrollhint__arrow { animation: hint-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 2.35s both, hint-bob 2.8s var(--ease) 2.85s infinite; }
 
 /* scene 2 — 10 */
 .hero__scene--ten {
@@ -1321,6 +1394,11 @@ section[id] { scroll-margin-top: 64px; }
   .numbers__steps { display: flex; }
   .step { min-height: auto; opacity: 1; padding: 22px 0; }
   .scrollhint__arrow { animation: none; }
+  html.js .hero__eyebrow, html.js .hero__mark-m, html.js .hero__mark-d, html.js .hero__mark-burst,
+  html.js .hero__char--myeong, html.js .hero__char--do, html.js .hero__handle,
+  html.js .scrollhint__text, html.js .scrollhint__arrow { animation: none !important; }
+  .hero__mark-burst { display: none; }
+  .hero__char, .hero__mark-m, .hero__mark-d, .hero__eyebrow, .hero__handle { opacity: 1 !important; transform: none !important; filter: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .tile figcaption { opacity: 1; transform: none; }
   .js .plaque { opacity: 1; }

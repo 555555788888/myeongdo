@@ -5,55 +5,230 @@
   "instagram": "https://www.instagram.com/myeongdo_official",
   "littly": "https://litt.ly/myeongdo_official",
   "founded": 2017,
-  "anniversary": { "year": 2027, "ordinal": 10, "label": "10TH ANNIVERSARY" },
-  "updatedAt": "2026-12-09",
+  "anniversary": {
+    "year": 2027,
+    "ordinal": 10,
+    "label": "10TH ANNIVERSARY"
+  },
+  "updatedAt": "2026-12-21",
   "upcoming": {
     "title": "2026 겨울엠티",
     "date": "2026-12-11/2026-12-12",
     "display": "2026. 12. 11 — 12",
     "place": "경주 블랑 스파펜션",
-    "state": "진행 예정"
+    "state": "8인 완료"
   },
   "stats": [
-    { "value": "2017", "label": "시작한 해" },
-    { "value": "134", "label": "인스타그램 게시물" },
-    { "value": "8", "label": "구성원" },
-    { "value": "2027", "label": "10주년" }
+    {
+      "value": "2017",
+      "label": "시작한 해"
+    },
+    {
+      "value": "139",
+      "label": "인스타그램 게시물"
+    },
+    {
+      "value": "8",
+      "label": "구성원"
+    },
+    {
+      "value": "2027",
+      "label": "10주년"
+    }
   ],
   "numbers": [
-    { "value": 134, "unit": "개", "name": "인스타그램 게시물", "date": "2022 — 2026" },
-    { "value": 100000, "unit": "km", "name": "도반떼 주행거리", "date": "2026. 11. 06" },
-    { "value": -2000000, "unit": "원", "name": "박도빈 ISA 평가손익", "date": "2026. 11. 17" },
-    { "value": 8, "unit": "명", "name": "구성원", "date": "2017 — 2027" }
+    {
+      "value": 139,
+      "unit": "개",
+      "name": "인스타그램 게시물",
+      "date": "2022 — 2026"
+    },
+    {
+      "value": 100000,
+      "unit": "km",
+      "name": "도반떼 주행거리",
+      "date": "2026. 11. 06"
+    },
+    {
+      "value": -2000000,
+      "unit": "원",
+      "name": "박도빈 ISA 평가손익",
+      "date": "2026. 11. 17"
+    },
+    {
+      "value": 8,
+      "unit": "명",
+      "name": "구성원",
+      "date": "2017 — 2027"
+    }
   ],
   "members": [
-    { "name": "김기륜", "role": "위원장 · 총무", "meta": "기록 · 사진 · 영상", "line": "이 홈페이지를 만든 사람." },
-    { "name": "박도빈", "role": "운영위원", "meta": "지수 · ETF", "line": "도반떼 차주. ISA −2,000,000원." },
-    { "name": "윤근", "role": "운영위원", "meta": "이동 · 일정", "line": "유일한 04년생." },
-    { "name": "김우진", "role": "운영위원", "meta": "분위기 · 현장", "line": "두산에너빌리티 신입사원." },
-    { "name": "김석현", "role": "운영위원", "meta": "정보 · 검색", "line": "모르면 바로 찾는 역할." },
-    { "name": "백승빈", "role": "운영위원", "meta": "기획 · 아이디어", "line": "갑자기 시작하는 챌린지 담당." },
-    { "name": "송준민", "role": "운영위원", "meta": "사진 · 편집", "line": "안 찍힌 게 없는 사람." },
-    { "name": "서한별", "role": "운영위원", "meta": "텐션 · 마무리", "line": "서하준으로도 불려요." }
+    {
+      "name": "김기륜",
+      "role": "위원장 · 총무",
+      "meta": "기록 · 사진 · 영상",
+      "line": "이 홈페이지를 만든 사람."
+    },
+    {
+      "name": "박도빈",
+      "role": "운영위원",
+      "meta": "지수 · ETF",
+      "line": "도반떼 차주. ISA −2,000,000원."
+    },
+    {
+      "name": "윤근",
+      "role": "운영위원",
+      "meta": "이동 · 일정",
+      "line": "유일한 04년생."
+    },
+    {
+      "name": "김우진",
+      "role": "운영위원",
+      "meta": "분위기 · 현장",
+      "line": "두산에너빌리티 신입사원."
+    },
+    {
+      "name": "김석현",
+      "role": "운영위원",
+      "meta": "정보 · 검색",
+      "line": "모르면 바로 찾는 역할."
+    },
+    {
+      "name": "백승빈",
+      "role": "운영위원",
+      "meta": "기획 · 아이디어",
+      "line": "갑자기 시작하는 챌린지 담당."
+    },
+    {
+      "name": "송준민",
+      "role": "운영위원",
+      "meta": "사진 · 편집",
+      "line": "안 찍힌 게 없는 사람."
+    },
+    {
+      "name": "서한별",
+      "role": "운영위원",
+      "meta": "텐션 · 마무리",
+      "line": "서하준으로도 불려요."
+    }
   ],
   "hallOfHonor": {
     "title": "명예의 전당",
     "titleEn": "Wall of Honor",
     "intro": "명도의 지난 10년과 다가올 시간을 함께 채워 주신 분들입니다.",
     "count": 20,
-    "members": ["김기륜", "박도빈", "윤근", "김우진", "백승빈", "송준민", "김석현", "서한별"],
-    "sponsors": ["(주)부창비계", "텐퍼센트커피 포항청림동해점", "박도빈 모친", "도드람한돈", "김성연"],
-    "partners": ["국민대학교 FWD", "부경대학교 환경설비연구실", "두산에너빌리티", "경북입암초등학교", "엘앤에프"],
-    "fans": [{ "name": "김의서", "label": "1호 팬" }, { "name": "박지향", "label": "2호 팬" }]
+    "members": [
+      "김기륜",
+      "박도빈",
+      "윤근",
+      "김우진",
+      "백승빈",
+      "송준민",
+      "김석현",
+      "서한별"
+    ],
+    "sponsors": [
+      "(주)부창비계",
+      "텐퍼센트커피 포항청림동해점",
+      "박도빈 모친",
+      "도드람한돈",
+      "김성연"
+    ],
+    "partners": [
+      "국민대학교 FWD",
+      "부경대학교 환경설비연구실",
+      "두산에너빌리티",
+      "경북입암초등학교",
+      "엘앤에프"
+    ],
+    "fans": [
+      {
+        "name": "김의서",
+        "label": "1호 팬"
+      },
+      {
+        "name": "박지향",
+        "label": "2호 팬"
+      }
+    ]
   },
   "sponsors": [
-    { "name": "(주)부창비계", "type": "기업", "note": "2025 하계 MT 후원" },
-    { "name": "텐퍼센트커피 포항청림동해점", "type": "기업", "note": "2025 하계 MT 후원" },
-    { "name": "박도빈 모친", "type": "개인", "note": "2025 하계 MT 후원" },
-    { "name": "도드람한돈", "type": "기업", "note": "2025 하계 MT 후원" },
-    { "name": "김성연", "type": "개인" }
+    {
+      "name": "(주)부창비계",
+      "type": "기업",
+      "note": "2025 하계 MT 후원"
+    },
+    {
+      "name": "텐퍼센트커피 포항청림동해점",
+      "type": "기업",
+      "note": "2025 하계 MT 후원"
+    },
+    {
+      "name": "박도빈 모친",
+      "type": "개인",
+      "note": "2025 하계 MT 후원"
+    },
+    {
+      "name": "도드람한돈",
+      "type": "기업",
+      "note": "2025 하계 MT 후원"
+    },
+    {
+      "name": "김성연",
+      "type": "개인"
+    }
   ],
   "latestPosts": [
+    {
+      "id": "DhNdla4SNE2",
+      "url": "https://www.instagram.com/p/DhNdla4SNE2/",
+      "date": "2026-12-21",
+      "type": "photo",
+      "title": "창립 10주년 감사 편지",
+      "captionSummary": "2017년에 시작한 모임 명도가 어느덧 10주년 — 곁을 지켜준 여덟 명의 멤버들과 응원해 주신 여러분 덕분. 앞으로도 명도답게 오래오래 함께하겠습니다",
+      "category": "notice",
+      "image": "assets/archive/anniversary-letter.jpg"
+    },
+    {
+      "id": "Dg6z3RkSTQ3",
+      "url": "https://www.instagram.com/p/Dg6z3RkSTQ3/",
+      "date": "2026-12-14",
+      "type": "reel",
+      "title": "명도 공식 게임",
+      "captionSummary": "“엄.. 예?? 줴줴이야” — 겨울엠티에서 돌린 명도 공식 게임 현장",
+      "category": "reels",
+      "image": "assets/archive/game-reel-cover.jpg"
+    },
+    {
+      "id": "Dg7ebGQEke1",
+      "url": "https://www.instagram.com/p/Dg7ebGQEke1/",
+      "date": "2026-12-14",
+      "type": "carousel",
+      "title": "2026 동계 MT 성과보고",
+      "captionSummary": "경주 블랑 스파펜션 12.11–12 · 노래·상식퀴즈·랜덤게임 · 후원 154,200원",
+      "category": "mt",
+      "image": "assets/archive/winter-mt-2026-cover.jpg"
+    },
+    {
+      "id": "DgzZzx5Ertp",
+      "url": "https://www.instagram.com/p/DgzZzx5Ertp/",
+      "date": "2026-12-11",
+      "type": "carousel",
+      "title": "8명 단체 경주 숙소 · 블랑펜션 A201호",
+      "captionSummary": "경주 블랑펜션(A201호) — 8명도 거뜬한 복층 구조, 쾌적함과 청결도",
+      "category": "mt",
+      "image": "assets/archive/blangpension-1.jpg"
+    },
+    {
+      "id": "DgwAnlgSXRG",
+      "url": "https://www.instagram.com/p/DgwAnlgSXRG/",
+      "date": "2026-12-10",
+      "type": "reel",
+      "title": "명도 명예의 전당이 열렸어요",
+      "captionSummary": "20개의 이름 — 구성원 8 · 후원 5곳 · 제휴업체 5곳 · 팬 2명",
+      "category": "notice",
+      "image": "assets/archive/honor-reel-cover.jpg"
+    },
     {
       "id": "DgtezlqTDgI",
       "url": "https://www.instagram.com/reel/DgtezlqTDgI/",
@@ -83,7 +258,7 @@
     }
   ],
   "sources": {
-    "instagram": "게시물 134개·날짜·캡션은 2026-12-09 @myeongdo_official 기준",
+    "instagram": "게시물 139개·날짜·캡션은 2026-12-21 @myeongdo_official 기준",
     "logo": "2026년 공모전 선정 공식 로고 4종"
   }
 }

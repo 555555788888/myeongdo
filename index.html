@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/style.css?v=20261221">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -120,8 +120,19 @@
 
       <div class="hero__scene hero__scene--intro" data-scene="intro">
         <p class="hero__eyebrow">2017 — 2027 · 10TH ANNIVERSARY</p>
-        <svg class="hero__mark" aria-hidden="true"><use href="#mark"></use></svg>
-        <h1 class="hero__title">명도</h1>
+        <svg class="hero__mark" viewBox="0 0 770 440" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="mark-burst-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b7f2d3" stop-opacity="0.6"/>
+              <stop offset="45%" stop-color="#4aa87c" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#4aa87c" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle class="hero__mark-burst" cx="385" cy="220" r="330" fill="url(#mark-burst-grad)"/>
+          <g class="hero__mark-d" fill="currentColor"><path d="M440 0H770V103H463V335H770V440H440Z"/></g>
+          <g class="hero__mark-m" fill="currentColor"><path fill-rule="evenodd" d="M0 0H370L440 67V440L350 354V440H0Z M104 103H350V336H104Z"/></g>
+        </svg>
+        <h1 class="hero__title"><span class="hero__char hero__char--myeong">명</span><span class="hero__char hero__char--do">도</span></h1>
         <p class="hero__handle">MYEONGDO · @myeongdo_official</p>
       </div>
 
@@ -204,19 +215,19 @@
   <section class="specs" aria-label="명도 요약">
     <div class="wrap specs__inner">
       <div class="spec"><b>2017</b><span>시작한 해</span></div>
-      <div class="spec"><b>134</b><span>인스타그램 게시물</span></div>
+      <div class="spec"><b>139</b><span>인스타그램 게시물</span></div>
       <div class="spec"><b>8</b><span>구성원</span></div>
       <div class="spec"><b>2027</b><span>10주년</span></div>
     </div>
   </section>
 
   <!-- ================= UPCOMING ================= -->
-  <section class="next" aria-label="다음 일정">
+  <section class="next" aria-label="최신 소식">
     <div class="wrap next__inner">
       <p class="next__label"><span class="next__dot" aria-hidden="true"></span>Latest</p>
-      <p class="next__date">2026. 12. 11 — 12</p>
-      <p class="next__title">2026 겨울엠티</p>
-      <p class="next__state">경주 블랑 스파펜션 · 8인 완료</p>
+      <p class="next__date">2026. 12. 21</p>
+      <p class="next__title">창립 10주년 감사 편지</p>
+      <p class="next__state">@myeongdo_official</p>
     </div>
   </section>
 
@@ -275,7 +286,7 @@
             <article class="ev" data-year="2026">
               <p class="ev__date">2026</p>
               <h3 class="ev__title">숫자가 된 해</h3>
-              <p class="ev__body">도반떼 100,000km(11.06), 시동 3번의 위기(11.12), <br>박도빈 −2,000,000원(11.17). <br>그리고 12월 9일, <b>창립 10주년 기념 포스터</b>와 <br><b>12월 11–12일, 경주 겨울엠티</b>까지 8명이 함께 마무리했어요.</p>
+              <p class="ev__body">도반떼 100,000km(11.06), 시동 3번의 위기(11.12), <br>박도빈 −2,000,000원(11.17). <br>그리고 12월 9일, <b>창립 10주년 기념 포스터</b>와 <br><b>12월 11–12일, 경주 겨울엠티</b>까지 8명이 함께 마무리했어요. <br>12월 21일, <b>창립 10주년 감사 편지</b>를 올렸어요.</p>
             </article>
             <article class="ev" data-year="2027">
               <p class="ev__date">2027</p>
@@ -298,7 +309,7 @@
         <div class="numbers__panel">
           <p class="numbers__label">명도, 숫자로</p>
           <p class="numbers__figure">
-            <span class="numbers__num" id="numValue">134</span><span class="numbers__unit" id="numUnit">개</span>
+            <span class="numbers__num" id="numValue">139</span><span class="numbers__unit" id="numUnit">개</span>
           </p>
           <p class="numbers__name" id="numName">인스타그램 게시물</p>
           <div class="numbers__meter" aria-hidden="true"><span id="numMeter"></span></div>
@@ -306,9 +317,9 @@
         </div>
 
         <div class="numbers__steps" id="numSteps">
-          <article class="step" data-value="134" data-unit="개" data-name="인스타그램 게시물" data-format="plain">
+          <article class="step" data-value="139" data-unit="개" data-name="인스타그램 게시물" data-format="plain">
             <p class="step__tag">2022 — 2026</p>
-            <h3>134개의 기록</h3>
+            <h3>139개의 기록</h3>
             <p>2022년 7월 12일 첫 게시물부터 지금까지. <br>모두 합친 숫자예요.</p>
           </article>
           <article class="step" data-value="100000" data-unit="km" data-name="도반떼 주행거리" data-format="comma">
@@ -343,6 +354,58 @@
       <div class="carousel" data-carousel>
         <div class="carousel__viewport" id="hlViewport" tabindex="0" role="group" aria-roledescription="캐러셀" aria-label="명도 하이라이트">
           <ul class="carousel__track">
+
+            <li class="card card--photo" aria-roledescription="슬라이드">
+              <div class="card__media">
+                <img src="./assets/archive/anniversary-letter.jpg" alt="명도 인스타그램 담당자가 손글씨로 적은 창립 10주년 감사 편지" loading="lazy" width="1360" height="1776">
+                <span class="card__badge">10주년 편지</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2026. 12. 21</p>
+                <h3>창립 10주년 감사 편지</h3>
+                <p>“결국 남는 건 함께했던 사람들과 마음뿐이네요.”<br>명도 인스타그램 담당자가 직접 손으로 적은 편지예요.</p>
+                <p class="card__meta">#명도10주년 #감사합니다</p>
+              </div>
+            </li>
+
+            <li class="card card--photo" aria-roledescription="슬라이드">
+              <div class="card__media">
+                <img src="./assets/archive/game-reel-cover.jpg" alt="명도 공식 게임 릴스 커버 — 멤버의 표정과 '엄.. 예?? 줴줴이야' 자막" loading="lazy" width="1080" height="1920">
+                <span class="card__badge">공식 게임</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2026. 12. 14</p>
+                <h3>명도 공식 게임</h3>
+                <p>“엄.. 예?? 줴줴이야”<br>겨울엠티에서 돌린 명도 공식 게임 현장이에요.</p>
+                <p class="card__meta">릴스 · #줴줴이야</p>
+              </div>
+            </li>
+
+            <li class="card card--photo" aria-roledescription="슬라이드">
+              <div class="card__media">
+                <img src="./assets/archive/blangpension-1.jpg" alt="경주 블랑펜션 복층 거실 — 검은 소파와 벽걸이 TV, 높은 천장" loading="lazy" width="1080" height="1440">
+                <span class="card__badge">경주 블랑펜션</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2026. 12. 11</p>
+                <h3>8명 단체 경주 숙소</h3>
+                <p>8명도 거뜬한 복층 구조(A201호).<br>들어서자마자 느껴지는 쾌적함과 청결도로 일행 모두 대만족했어요.</p>
+                <p class="card__meta">#경주블랑펜션 #경주펜션</p>
+              </div>
+            </li>
+
+            <li class="card card--photo" aria-roledescription="슬라이드">
+              <div class="card__media">
+                <img src="./assets/archive/honor-reel-cover.jpg" alt="명예의 전당 릴스 커버 — 벽면에 걸린 20개의 골드 명패" loading="lazy" width="720" height="1280">
+                <span class="card__badge">명예의 전당</span>
+              </div>
+              <div class="card__body">
+                <p class="card__date">2026. 12. 10</p>
+                <h3>명예의 전당 공개</h3>
+                <p>20개의 이름을 한자리에 모은 릴스.<br>구성원 8 · 후원 5곳 · 제휴업체 5곳 · 팬 2명.</p>
+                <p class="card__meta">#WALLOFHONOR</p>
+              </div>
+            </li>
 
             <li class="card card--photo" aria-roledescription="슬라이드">
               <div class="card__media">
@@ -513,13 +576,13 @@
             <li class="card card--stat" aria-roledescription="슬라이드">
               <div class="card__media card__media--stat card__media--photo-bg">
                 <img class="media-bg" src="./assets/archive/grid-collage.jpg" alt="" loading="lazy" width="1092" height="1092">
-                <span class="big-num">134</span>
+                <span class="big-num">139</span>
                 <span class="big-unit">posts</span>
               </div>
               <div class="card__body">
                 <p class="card__date">2022 — 2026</p>
                 <h3>릴스 공장</h3>
-                <p>정상수 챌린지, real or cake, bakiwalk. 지금까지 134개를 올렸어요.</p>
+                <p>정상수 챌린지, real or cake, bakiwalk. 지금까지 139개를 올렸어요.</p>
                 <p class="card__meta">#명도릴스공장</p>
               </div>
             </li>
@@ -565,7 +628,7 @@
             </button>
           </div>
           <div class="carousel__track-line" aria-hidden="true"><span id="hlBar"></span></div>
-          <p class="carousel__count"><span id="hlNow">01</span><span class="carousel__slash">/</span><span id="hlTotal">14</span></p>
+          <p class="carousel__count"><span id="hlNow">01</span><span class="carousel__slash">/</span><span id="hlTotal">19</span></p>
         </div>
       </div>
     </div>
@@ -590,19 +653,60 @@
       </div>
 
       <div class="grid" id="grid">
-        <figure class="tile tile--photo" data-cat="mt">
-          <img src="./assets/archive/winter-mt-2026-cover.jpg" alt="2026 명도 동계 MT 성과보고 커버" loading="lazy" width="1080" height="1350">
-          <figcaption><span>2026 동계 MT 성과보고</span><small>2026. 12. 11 — 12 · 8인</small></figcaption>
+        <figure class="tile tile--photo" data-cat="notice">
+          <a href="https://www.instagram.com/p/DhNdla4SNE2/" target="_blank" rel="noopener">
+            <img src="./assets/archive/anniversary-letter.jpg" alt="명도 인스타그램 담당자가 손글씨로 적은 창립 10주년 감사 편지" loading="lazy" width="1360" height="1776">
+            <figcaption><span>창립 10주년 감사 편지</span><small>2026. 12. 21</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="reels">
+          <a href="https://www.instagram.com/p/Dg6z3RkSTQ3/" target="_blank" rel="noopener">
+            <img src="./assets/archive/game-reel-cover.jpg" alt="명도 공식 게임 릴스 커버 — '엄.. 예?? 줴줴이야' 자막" loading="lazy" width="1080" height="1920">
+            <figcaption><span>명도 공식 게임</span><small>2026. 12. 14 · 릴스</small></figcaption>
+          </a>
         </figure>
 
         <figure class="tile tile--photo" data-cat="mt">
-          <img src="./assets/archive/winter-mt-2026-bbq.jpg" alt="2026 명도 겨울엠티 경주 블랑 스파펜션 단체 바베큐" loading="lazy" width="1200" height="900">
-          <figcaption><span>겨울엠티 바베큐</span><small>경주 블랑 스파펜션</small></figcaption>
+          <a href="https://www.instagram.com/p/DgzZzx5Ertp/" target="_blank" rel="noopener">
+            <img src="./assets/archive/blangpension-1.jpg" alt="경주 블랑펜션 복층 거실 — 소파와 벽걸이 TV" loading="lazy" width="1080" height="1440">
+            <figcaption><span>블랑펜션 거실</span><small>2026. 12. 11 · A201호</small></figcaption>
+          </a>
         </figure>
 
         <figure class="tile tile--photo" data-cat="mt">
-          <img src="./assets/archive/winter-mt-2026-quiz.jpg" alt="2026 명도 겨울엠티 1초 듣고 맞히기 게임" loading="lazy" width="1080" height="1440">
-          <figcaption><span>노래·상식퀴즈 &amp; 랜덤게임</span><small>후원 154,200원</small></figcaption>
+          <a href="https://www.instagram.com/p/DgzZzx5Ertp/?img_index=2" target="_blank" rel="noopener">
+            <img src="./assets/archive/blangpension-2.jpg" alt="경주 블랑펜션 복층으로 올라가는 나무 계단과 2층 난간" loading="lazy" width="1080" height="1440">
+            <figcaption><span>블랑펜션 복층</span><small>2026. 12. 11 · 8인</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="notice">
+          <a href="https://www.instagram.com/p/DgwAnlgSXRG/" target="_blank" rel="noopener">
+            <img src="./assets/archive/honor-reel-cover.jpg" alt="명예의 전당 릴스 커버 — 20개의 골드 명패" loading="lazy" width="720" height="1280">
+            <figcaption><span>명예의 전당 릴스</span><small>2026. 12. 10</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="mt">
+          <a href="https://www.instagram.com/p/Dg7ebGQEke1/" target="_blank" rel="noopener">
+            <img src="./assets/archive/winter-mt-2026-cover.jpg" alt="2026 명도 동계 MT 성과보고 커버" loading="lazy" width="1080" height="1350">
+            <figcaption><span>2026 동계 MT 성과보고</span><small>2026. 12. 11 — 12 · 8인</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="mt">
+          <a href="https://www.instagram.com/p/Dg7ebGQEke1/?img_index=2" target="_blank" rel="noopener">
+            <img src="./assets/archive/winter-mt-2026-bbq.jpg" alt="2026 명도 겨울엠티 경주 블랑 스파펜션 단체 바베큐" loading="lazy" width="1200" height="900">
+            <figcaption><span>겨울엠티 바베큐</span><small>경주 블랑 스파펜션</small></figcaption>
+          </a>
+        </figure>
+
+        <figure class="tile tile--photo" data-cat="mt">
+          <a href="https://www.instagram.com/p/Dg7ebGQEke1/?img_index=3" target="_blank" rel="noopener">
+            <img src="./assets/archive/winter-mt-2026-quiz.jpg" alt="2026 명도 겨울엠티 1초 듣고 맞히기 게임" loading="lazy" width="1080" height="1440">
+            <figcaption><span>노래·상식퀴즈 &amp; 랜덤게임</span><small>후원 154,200원</small></figcaption>
+          </a>
         </figure>
 
         <figure class="tile tile--photo" data-cat="notice">
@@ -982,7 +1086,7 @@
 
     <ul class="footer__notes">
       <li>명도는 크루예요. 법인도, 사업자등록도 없어요.</li>
-      <li>134는 2026년 12월 9일 기준 @myeongdo_official 게시물 수예요.</li>
+      <li>139는 2026년 12월 21일 기준 @myeongdo_official 게시물 수예요.</li>
       <li>100,000km는 도반떼의 주행거리이고, 차주는 박도빈이에요.</li>
       <li>−2,000,000원은 박도빈 님의 ISA 평가손익이며 투자 조언이 아니에요.</li>
      
@@ -990,12 +1094,12 @@
     </ul>
 
     <div class="footer__bottom">
-      <p>© 2017 — 2027 명도 · 업데이트 2026. 12. 09</p>
+      <p>© 2017 — 2027 명도 · 업데이트 2026. 12. 21</p>
       <p>@myeongdo_official</p>
     </div>
   </div>
 </footer>
 
-<script src="./js/main.js" defer></script>
+<script src="./js/main.js?v=20261221" defer></script>
 </body>
 </html>
