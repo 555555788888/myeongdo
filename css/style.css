@@ -608,16 +608,6 @@ html.js .scrollhint__arrow { animation: hint-in 0.4s cubic-bezier(0.22, 1, 0.36,
   pointer-events: none; z-index: 0;
   opacity: 0.9;
 }
-/* 은은한 골드 헤어라인 프레임 하나만 남긴다 */
-.anniv__frame {
-  position: absolute;
-  inset: calc(clamp(22px, 3.6vw, 44px) * -1) calc(clamp(30px, 5vw, 70px) * -1);
-  border: 1px solid rgba(224, 184, 104, 0.26);
-  border-radius: 2px;
-  pointer-events: none;
-  transition: opacity 1.4s var(--ease), transform 1.4s var(--ease);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @keyframes annivHaloBreath { from { opacity: 0.55; scale: 0.94; } to { opacity: 1; scale: 1.07; } }
   .anniv__halo { animation: annivHaloBreath 6.5s ease-in-out infinite alternate; }
@@ -628,11 +618,9 @@ html.js .anniv .anniv__desc { transition: opacity 1.1s var(--ease), transform 1.
 html.js .anniv:not(.is-in) .anniv__label { opacity: 0; transform: translateY(18px); }
 html.js .anniv:not(.is-in) .anniv__mark { opacity: 0; transform: translateY(24px) scale(0.92); filter: blur(12px); }
 html.js .anniv:not(.is-in) .anniv__desc { opacity: 0; transform: translateY(16px); }
-html.js .anniv:not(.is-in) .anniv__frame { opacity: 0; transform: scale(1.07); }
 html.js .anniv:not(.is-in) .anniv__glow { opacity: 0; }
 html.js .anniv.is-in .anniv__label { transition-delay: 0.05s; }
 html.js .anniv.is-in .anniv__mark { transition-delay: 0.14s; }
-html.js .anniv.is-in .anniv__frame { transition-delay: 0.34s; }
 html.js .anniv.is-in .anniv__desc { transition-delay: 0.5s; }
 .anniv__desc {
   max-width: min(560px, 100%);
@@ -1618,7 +1606,6 @@ section[id] { scroll-margin-top: 64px; }
   .anniv__label { letter-spacing: 0.22em; font-size: 10px; }
   .anniv__mark { width: clamp(250px, 84vw, 320px); margin: clamp(22px, 4vh, 40px) auto clamp(20px, 3.4vh, 32px); }
   .anniv__glow { width: 150vw; aspect-ratio: 1.2; top: 56%; }
-  .anniv__frame { inset: calc(clamp(16px, 3vw, 24px) * -1) calc(clamp(14px, 3.4vw, 30px) * -1); }
   .ten__rail--desktop { display: none; }
   /* 연도 눈금을 절대 위치 대신 본문 바로 아래 흐름에 놓아 본문 길이와 무관하게 여백을 보장한다. */
   .ten__board { display: flex; flex-direction: column; padding-bottom: 0; }
@@ -1734,7 +1721,6 @@ section[id] { scroll-margin-top: 64px; }
   html.js .anniv:not(.is-in) .anniv__label,
   html.js .anniv:not(.is-in) .anniv__mark,
   html.js .anniv:not(.is-in) .anniv__desc,
-  html.js .anniv:not(.is-in) .anniv__frame,
   html.js .anniv:not(.is-in) .anniv__glow { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .spec.is-counted b { animation: none !important; }
 }
