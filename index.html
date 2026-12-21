@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./css/style.css?v=20261221">
+<link rel="stylesheet" href="./css/style.css?v=20261221b">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -129,8 +129,15 @@
             </radialGradient>
           </defs>
           <circle class="hero__mark-burst" cx="385" cy="220" r="330" fill="url(#mark-burst-grad)"/>
-          <g class="hero__mark-d" fill="currentColor"><path d="M440 0H770V103H463V335H770V440H440Z"/></g>
-          <g class="hero__mark-m" fill="currentColor"><path fill-rule="evenodd" d="M0 0H370L440 67V440L350 354V440H0Z M104 103H350V336H104Z"/></g>
+          <g class="hero__mark-d">
+            <path class="hero__mark-fill" fill="currentColor" d="M440 0H770V103H463V335H770V440H440Z"/>
+            <path class="hero__mark-line" pathLength="1" d="M440 0H770V103H463V335H770V440H440Z"/>
+          </g>
+          <g class="hero__mark-m">
+            <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V440L350 354V440H0Z M104 103H350V336H104Z"/>
+            <path class="hero__mark-line" pathLength="1" d="M0 0H370L440 67V440L350 354V440H0Z"/>
+            <path class="hero__mark-line hero__mark-line--hole" pathLength="1" d="M104 103H350V336H104Z"/>
+          </g>
         </svg>
         <h1 class="hero__title"><span class="hero__char hero__char--myeong">명</span><span class="hero__char hero__char--do">도</span></h1>
         <p class="hero__handle">MYEONGDO · @myeongdo_official</p>
@@ -224,6 +231,9 @@
   <!-- ================= UPCOMING ================= -->
   <section class="next" aria-label="최신 소식">
     <div class="wrap next__inner">
+      <a class="next__thumb" href="https://www.instagram.com/p/DhNdla4SNE2/" target="_blank" rel="noopener" aria-label="인스타그램에서 창립 10주년 감사 편지 게시물 보기 (새 창)">
+        <img src="./assets/archive/anniversary-letter.jpg" alt="명도 인스타그램에 올라온 창립 10주년 손글씨 감사 편지 사진" loading="lazy" width="1360" height="1776">
+      </a>
       <p class="next__label"><span class="next__dot" aria-hidden="true"></span>Latest</p>
       <p class="next__date">2026. 12. 21</p>
       <p class="next__title">창립 10주년 감사 편지</p>
@@ -1100,6 +1110,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261221" defer></script>
+<script src="./js/main.js?v=20261221b" defer></script>
 </body>
 </html>
