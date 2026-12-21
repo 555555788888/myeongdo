@@ -1891,7 +1891,7 @@ section[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero { height: auto; }
-  .hero__sticky { position: static; height: auto; min-height: 100svh; padding: 90px 0 60px; }
+  .hero__sticky { position: relative; height: auto; min-height: 100svh; padding: 90px 0 60px; }
   .hero__scene { position: static; opacity: 1 !important; transform: none !important; padding-top: 0; }
   .hero__scene--ten { display: none; }
   .ten, .numbers { height: auto; }
