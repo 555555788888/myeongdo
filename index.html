@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./css/style.css?v=20261221b">
+<link rel="stylesheet" href="./css/style.css?v=20261221c">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -115,8 +115,16 @@
   <!-- ================= HERO ================= -->
   <section class="hero" id="top" aria-label="명도 — 10주년">
     <div class="hero__sticky">
-      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__light" aria-hidden="true">
+        <div class="hero__aurora"></div>
+        <div class="hero__spot">
+          <span class="hero__beam"></span>
+          <span class="hero__beam hero__beam--core"></span>
+          <span class="hero__source"></span>
+        </div>
+      </div>
       <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
 
       <div class="hero__scene hero__scene--intro" data-scene="intro">
         <p class="hero__eyebrow">2017 — 2027 · 10TH ANNIVERSARY</p>
@@ -127,16 +135,26 @@
               <stop offset="45%" stop-color="#4aa87c" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#4aa87c" stop-opacity="0"/>
             </radialGradient>
+            <linearGradient id="mark-sweep-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0a2a1c" stop-opacity="0"/>
+              <stop offset="18%" stop-color="#0a2a1c" stop-opacity="0.22"/>
+              <stop offset="38%" stop-color="#ffffff" stop-opacity="0.75"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="62%" stop-color="#ffffff" stop-opacity="0.35"/>
+              <stop offset="82%" stop-color="#0a2a1c" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#0a2a1c" stop-opacity="0"/>
+            </linearGradient>
+            <!-- 공식 #mark path와 똑같은 단일 통합 도형. ㅁ·ㄷ을 두 파츠로 나누지 않아 접합부에 이음새가 없다. -->
+            <clipPath id="mark-sweep-clip">
+              <path clip-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
+            </clipPath>
           </defs>
           <circle class="hero__mark-burst" cx="385" cy="220" r="330" fill="url(#mark-burst-grad)"/>
-          <g class="hero__mark-d">
-            <path class="hero__mark-fill" fill="currentColor" d="M440 0H770V103H463V335H770V440H440Z"/>
-            <path class="hero__mark-line" pathLength="1" d="M440 0H770V103H463V335H770V440H440Z"/>
-          </g>
-          <g class="hero__mark-m">
-            <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V440L350 354V440H0Z M104 103H350V336H104Z"/>
-            <path class="hero__mark-line" pathLength="1" d="M0 0H370L440 67V440L350 354V440H0Z"/>
-            <path class="hero__mark-line hero__mark-line--hole" pathLength="1" d="M104 103H350V336H104Z"/>
+          <path class="hero__mark-line hero__mark-line--outer" pathLength="1" fill="none" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z"/>
+          <path class="hero__mark-line hero__mark-line--hole" pathLength="1" fill="none" d="M104 103H350V336H104Z"/>
+          <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
+          <g class="hero__mark-sweep-clip" clip-path="url(#mark-sweep-clip)" aria-hidden="true">
+            <polygon class="hero__mark-sweep" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-grad)"/>
           </g>
         </svg>
         <h1 class="hero__title"><span class="hero__char hero__char--myeong">명</span><span class="hero__char hero__char--do">도</span></h1>
@@ -1110,6 +1128,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261221b" defer></script>
+<script src="./js/main.js?v=20261221c" defer></script>
 </body>
 </html>

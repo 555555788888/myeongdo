@@ -208,6 +208,7 @@
     hero.style.setProperty('--glow-o', (0.95 - 0.45 * p).toFixed(3));
     hero.style.setProperty('--glow-s', (1 + 0.4 * p).toFixed(3));
     hero.style.setProperty('--glow-y', (p * 60).toFixed(1));
+    hero.style.setProperty('--spot-o', (1 - 0.35 * p).toFixed(3));
   }
 
   /* ----------------------------------------------------------- scroll hint */
