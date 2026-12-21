@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./css/style.css?v=20261221f">
+<link rel="stylesheet" href="./css/style.css?v=20261221g">
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -149,81 +149,19 @@
                 <stop offset="80%" stop-color="#E0B868" stop-opacity="0.28"/>
                 <stop offset="100%" stop-color="#E0B868" stop-opacity="0"/>
               </linearGradient>
-              <!-- 공식 #mark path와 똑같은 단일 통합 도형. ㅁ·ㄷ을 두 파츠로 나누지 않아 접합부에 이음새가 없다.
-                   마스크 안의 붓길이가 ㅁ(위→왼쪽→아래→오른쪽) → ㄷ(위→왼쪽→아래) 순서로 지나가며 최종 로고를 드러낸다. -->
-              <mask id="mark-write-mask" maskUnits="userSpaceOnUse" x="-20" y="-20" width="810" height="480">
-                <path class="hero__write" pathLength="1" d="M392 51.5H52" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:0.12s;--dur:0.28s"/>
-                <path class="hero__write" pathLength="1" d="M52 51.5V388" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:0.38s;--dur:0.24s"/>
-                <path class="hero__write" pathLength="1" d="M52 388H406" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:0.60s;--dur:0.24s"/>
-                <path class="hero__write" pathLength="1" d="M406 388V51.5" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:0.82s;--dur:0.24s"/>
-                <path class="hero__write" pathLength="1" d="M451 51.5H715" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:1.04s;--dur:0.22s"/>
-                <path class="hero__write" pathLength="1" d="M451 51.5V388" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:1.24s;--dur:0.20s"/>
-                <path class="hero__write" pathLength="1" d="M451 388H715" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:1.42s;--dur:0.22s"/>
-                <rect class="hero__write-cover" x="-20" y="-20" width="810" height="480" fill="#fff" style="--cover-d:1.66s"/>
-              </mask>
+              <!-- 공식 #mark path와 똑같은 단일 통합 도형. ㅁ·ㄷ을 두 파츠로 나누지 않아 접합부에 이음새가 없다. -->
               <clipPath id="mark-sweep-clip">
                 <path clip-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
               </clipPath>
             </defs>
-            <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" mask="url(#mark-write-mask)" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
+            <path class="hero__mark-fill" fill="currentColor" fill-rule="evenodd" d="M0 0H370L440 67V0H770V103H463V335H770V440H440L350 354V440H0Z M104 103H350V336H104Z"/>
             <g class="hero__mark-sweep-clip" clip-path="url(#mark-sweep-clip)" aria-hidden="true">
               <polygon class="hero__mark-sweep" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-grad)"/>
               <polygon class="hero__mark-sweep hero__mark-sweep--loop" points="-260,-40 -40,-40 -190,480 -410,480" fill="url(#mark-sweep-gold)"/>
             </g>
           </svg>
         </div>
-        <h1 class="hero__title">
-          <span class="sr-only">명도</span>
-          <svg class="hero__title-svg" viewBox="0 0 3376.16 2252.8" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="title-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="2252.8">
-                <stop offset="0.12" stop-color="#fbfaf6"/>
-                <stop offset="0.58" stop-color="#e9e7df"/>
-                <stop offset="1" stop-color="#cfcbbf"/>
-              </linearGradient>
-              <linearGradient id="title-sheen-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ffecC4" stop-opacity="0"/>
-                <stop offset="0.34" stop-color="#ffecC4" stop-opacity="0.42"/>
-                <stop offset="0.47" stop-color="#fffaf0" stop-opacity="0.96"/>
-                <stop offset="0.53" stop-color="#fffaf0" stop-opacity="0.9"/>
-                <stop offset="0.66" stop-color="#ffecC4" stop-opacity="0.38"/>
-                <stop offset="1" stop-color="#ffecC4" stop-opacity="0"/>
-              </linearGradient>
-              <!-- 명: ㅁ(좌세로→상가로→우세로→하가로) → ㅕ(가로2→세로) → ㅇ(시계방향 한 획)
-                   도: ㄷ(상가로→좌세로→하가로) → ㅗ(세로→가로)
-                   Pretendard ExtraBold(800) 실제 글자 윤곽이고, 위 붓길이 순서대로 마스크를 열어 한 획씩 써 내려간다. -->
-              <mask id="title-write-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="3376.16" height="2252.8">
-                <path class="hero__write" pathLength="1" d="M264 457.4V1078.4" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:1.50s;--dur:0.30s"/>
-                <path class="hero__write" pathLength="1" d="M264 457.4H861" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:1.79s;--dur:0.25s"/>
-                <path class="hero__write" pathLength="1" d="M861 457.4V1078.4" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:2.03s;--dur:0.25s"/>
-                <path class="hero__write" pathLength="1" d="M861 1078.4H264" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:2.27s;--dur:0.23s"/>
-                <path class="hero__write" pathLength="1" d="M1000 582H1435" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:2.51s;--dur:0.16s"/>
-                <path class="hero__write" pathLength="1" d="M1000 949.5H1435" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:2.66s;--dur:0.16s"/>
-                <path class="hero__write" pathLength="1" d="M1458.5 250V1240" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:2.80s;--dur:0.30s"/>
-                <path class="hero__write" pathLength="1" d="M971 1436.4A494 251 0 1 1 971 1938.4A494 251 0 1 1 971 1436.4" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:3.10s;--dur:0.62s"/>
-                <path class="hero__write" pathLength="1" d="M2073.1 448.4H3080" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:3.74s;--dur:0.26s"/>
-                <path class="hero__write" pathLength="1" d="M2073.1 448.4V1133.4" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:3.98s;--dur:0.26s"/>
-                <path class="hero__write" pathLength="1" d="M2073.1 1133.4H3090" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:4.22s;--dur:0.24s"/>
-                <path class="hero__write" pathLength="1" d="M2572.1 1133.4V1727.9" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:4.48s;--dur:0.22s"/>
-                <path class="hero__write" pathLength="1" d="M1887.4 1727.9H3263.9" fill="none" stroke="#fff" stroke-width="300" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" style="--d:4.68s;--dur:0.34s"/>
-                <rect class="hero__write-cover" x="0" y="0" width="3376.16" height="2252.8" fill="#fff" style="--cover-d:5.04s"/>
-              </mask>
-              <clipPath id="title-glyph-clip" clipPathUnits="userSpaceOnUse">
-                <path d="M1401.7 694.6H944.1V469.5H1401.7ZM1411.2 1066.7H944.1V833.6H1411.2ZM1601.8 1281.8H1315.5V209.7H1601.8ZM1002.2 1191.6H121.3V344.2H1002.2ZM407.1 965.5H719.9V570.3H407.1ZM1607.8 1687.9Q1607.8 1801 1530.8 1882Q1453.8 1963.1 1310.9 2005.1Q1168 2047.1 969.7 2047.1Q773.5 2047.1 630.5 2005.1Q487.4 1963.1 410.9 1882Q334.3 1801 334.3 1687.9Q334.3 1574.5 410.9 1493.2Q487.4 1411.8 630.3 1369.8Q773.1 1327.8 969.3 1327.8Q1167.7 1327.8 1310.7 1369.8Q1453.8 1411.8 1530.8 1493.2Q1607.8 1574.5 1607.8 1687.9ZM620.1 1688.2Q620.1 1734.9 659.6 1766Q699 1797.2 776.3 1813.3Q853.7 1829.5 969.7 1829.5Q1087.5 1829.5 1165.3 1813.3Q1243.2 1797.2 1281.9 1766.2Q1320.5 1735.3 1320.5 1687.7Q1320.5 1638.6 1281.9 1607.2Q1243.2 1575.8 1166.1 1561.1Q1089 1546.4 969.6 1546.4Q851.7 1546.4 774.6 1561.1Q697.5 1575.8 658.8 1607.2Q620.1 1638.6 620.1 1688.2Z"/>
-                <path d="M3235.3 1247.2H1928.8V1019.6H3235.3ZM3413.7 1845.2H1737.4V1610.6H3413.7ZM2714 1682.7H2430.2V1123.9H2714ZM3223.4 562.2H2216.6V1121.8H1928.8V334.6H3223.4Z"/>
-              </clipPath>
-            </defs>
-            <g mask="url(#title-write-mask)">
-              <path class="hero__title-glyph" fill="url(#title-grad)" d="M1401.7 694.6H944.1V469.5H1401.7ZM1411.2 1066.7H944.1V833.6H1411.2ZM1601.8 1281.8H1315.5V209.7H1601.8ZM1002.2 1191.6H121.3V344.2H1002.2ZM407.1 965.5H719.9V570.3H407.1ZM1607.8 1687.9Q1607.8 1801 1530.8 1882Q1453.8 1963.1 1310.9 2005.1Q1168 2047.1 969.7 2047.1Q773.5 2047.1 630.5 2005.1Q487.4 1963.1 410.9 1882Q334.3 1801 334.3 1687.9Q334.3 1574.5 410.9 1493.2Q487.4 1411.8 630.3 1369.8Q773.1 1327.8 969.3 1327.8Q1167.7 1327.8 1310.7 1369.8Q1453.8 1411.8 1530.8 1493.2Q1607.8 1574.5 1607.8 1687.9ZM620.1 1688.2Q620.1 1734.9 659.6 1766Q699 1797.2 776.3 1813.3Q853.7 1829.5 969.7 1829.5Q1087.5 1829.5 1165.3 1813.3Q1243.2 1797.2 1281.9 1766.2Q1320.5 1735.3 1320.5 1687.7Q1320.5 1638.6 1281.9 1607.2Q1243.2 1575.8 1166.1 1561.1Q1089 1546.4 969.6 1546.4Q851.7 1546.4 774.6 1561.1Q697.5 1575.8 658.8 1607.2Q620.1 1638.6 620.1 1688.2Z"/>
-              <path class="hero__title-glyph" fill="url(#title-grad)" d="M3235.3 1247.2H1928.8V1019.6H3235.3ZM3413.7 1845.2H1737.4V1610.6H3413.7ZM2714 1682.7H2430.2V1123.9H2714ZM3223.4 562.2H2216.6V1121.8H1928.8V334.6H3223.4Z"/>
-              <g clip-path="url(#title-glyph-clip)" aria-hidden="true">
-                <g class="hero__title-sheen-shift">
-                  <rect class="hero__title-sheen" x="0" y="-200" width="940" height="2700" transform="skewX(-16)" fill="url(#title-sheen-grad)"/>
-                </g>
-              </g>
-            </g>
-          </svg>
-        </h1>
+        <h1 class="hero__title"><span class="hero__char hero__char--myeong">명</span><span class="hero__char hero__char--do">도</span></h1>
         <p class="hero__handle">MYEONGDO · @myeongdo_official</p>
       </div>
 
@@ -1196,6 +1134,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261221f" defer></script>
+<script src="./js/main.js?v=20261221g" defer></script>
 </body>
 </html>

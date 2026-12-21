@@ -252,7 +252,7 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
 
 /* --------------------------------------------------- hero lighting (cinematic)
    딥그린 화면 위로 상단 중앙의 스포트라이트(원뿔형 빛줄기 + 중심부 소프트 빔·광원)가
-   첫 0.0~0.9초에 서서히 켜지고, 그 뒤로 은은한 오로라 글로우가 펼쳐지며 깊이감을 준다.
+   첫 0.0~0.7초에 서서히 켜지고, 그 뒤로 은은한 오로라 글로우가 펼쳐지며 깊이감을 준다.
    모든 레이어 pointer-events: none. 스크롤 시 JS가 --spot-o로 부드럽게 어둡혀 장면과 어우러진다. */
 .hero__light {
   position: absolute; inset: 0;
@@ -325,10 +325,10 @@ h1, h2, h3, p, blockquote, figure { margin: 0; }
   opacity: 0.9;
   pointer-events: none;
 }
-html.js .hero__aurora { animation: aurora-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
-html.js .hero__beam { animation: beam-open 0.92s cubic-bezier(0.35, 0, 0.2, 1) 0s both; }
-html.js .hero__beam--core { animation: beam-open-core 0.86s cubic-bezier(0.35, 0, 0.2, 1) 0.05s both; }
-html.js .hero__source { animation: source-in 0.9s cubic-bezier(0.35, 0, 0.2, 1) 0s both; }
+html.js .hero__aurora { animation: aurora-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0s both; }
+html.js .hero__beam { animation: beam-open 0.7s cubic-bezier(0.35, 0, 0.2, 1) 0s both; }
+html.js .hero__beam--core { animation: beam-open-core 0.66s cubic-bezier(0.35, 0, 0.2, 1) 0.02s both; }
+html.js .hero__source { animation: source-in 0.7s cubic-bezier(0.35, 0, 0.2, 1) 0s both; }
 @keyframes aurora-in {
   0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.68) rotate(-16deg); }
   55%  { opacity: 0.95; }
@@ -372,25 +372,10 @@ html.js .hero__source { animation: source-in 0.9s cubic-bezier(0.35, 0, 0.2, 1) 
   overflow: visible;
 }
 /* 로고는 ㅁ·ㄷ 두 파츠로 나누지 않고 공식 #mark와 완전히 같은 단일 통합 path로 채운다.
-   (x=440 접합부 서브픽셀 이음새 없음) 인트로에서는 마스크 안의 붓길이가 ㅁ(위→왼쪽→아래→오른쪽) →
-   ㄷ(위→왼쪽→아래) 순서로 지나가며 로고를 그리고, 완성된 뒤 로고 표면을 대각선 빛 반사가 훑고 지나간다. */
+   (x=440 접합부 서브픽셀 이음새 없음) 인트로에서는 오른쪽에서 왼쪽으로 미세한 스케일과 함께
+   매끄럽게 자리 잡고, 로고 표면을 은은한 대각선 빛 반사가 훑고 지나간다. */
 .hero__mark-sweep-clip { pointer-events: none; }
 .hero__mark-sweep { opacity: 0; }
-
-/* 획 쓰기 마스크 — pathLength=1 + dashoffset 1→0. JS 없음·모션 최소화에서는 처음부터 완성 상태. */
-.hero__write { stroke-dashoffset: 0; }
-html.js .hero__write { animation: hero-write var(--dur, 0.3s) cubic-bezier(0.45, 0.08, 0.35, 1) var(--d, 0s) both; }
-@keyframes hero-write {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
-}
-/* 마지막 획이 끝나면 마스크 전체가 채워져, 붓 끝의 둥근 자국 없이 글자 원래 각진 윤곽 그대로 완성된다. */
-.hero__write-cover { opacity: 1; }
-html.js .hero__write-cover { animation: hero-cover 0.24s linear var(--cover-d, 5s) both; }
-@keyframes hero-cover {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 
 .hero__title {
   font-size: clamp(80px, min(31vw, 46vh), 440px);
@@ -401,16 +386,14 @@ html.js .hero__write-cover { animation: hero-cover 0.24s linear var(--cover-d, 5
   margin: 0;
   padding: 0 0 0.06em;
 }
-/* 명·도는 Pretendard ExtraBold(800) 실제 윤곽 path. 1em = 2048 units, 줄상자 1.1em,
-   가로 폭은 기존 텍스트(글자당 1770-0.04em)와 똑같이 맞춰 크기·위치가 변하지 않는다. */
-.hero__title-svg {
-  display: block;
-  width: 1.648515625em;   /* 3376.16 / 2048 */
-  height: 1.1em;          /* 2252.8 / 2048 */
-  overflow: visible;
+.hero__char {
+  display: inline-block;
+  background: linear-gradient(180deg, #fbfaf6 12%, #e9e7df 58%, #cfcbbf 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  transform-origin: 50% 52%;
+  will-change: transform, opacity;
 }
-.hero__title-glyph { display: block; }
-.hero__title-sheen-shift { opacity: 0; }
 .hero__handle {
   margin-top: clamp(8px, 2.2vh, 26px);
   font-size: clamp(10px, 1.1vw, 12.5px);
@@ -419,21 +402,21 @@ html.js .hero__write-cover { animation: hero-cover 0.24s linear var(--cover-d, 5
 }
 
 /* ------------------------------------------------------- hero intro motion
-   첫 진입 시네마틱 모션 — 실제로 붓/펜으로 한 획씩 써 내려가는 인트로.
-     0.00s  스포트라이트(원뿔 빛줄기 + 중심 광원)와 오로라가 딥그린 위로 서서히 켜진다.
-     0.12s  ㅁㄷ 로고: ㅁ(위→왼쪽→아래→오른쪽) → ㄷ(위→왼쪽→아래) 순서로 붓길이가 지나가며 그려진다(1.64s 완료).
-     1.50s  '명': ㅁ(좌세로→상가로→우세로→하가로) → ㅕ(가로2→세로) → ㅇ(시계방향 한 획) 순서로 그려진다(3.72s 완료).
-     1.82s  완성된 로고 표면을 대각선 메탈릭 빛 반사가 부드럽게 훑고 지나간다.
-     3.74s  '도': ㄷ(상가로→좌세로→하가로) → ㅗ(세로→가로) 순서로 그려진다(5.02s 완료).
-     5.10s  핸들 → 5.26s 하단 스크롤 안내. 6.0s 무렵 전체 마무리.
-   스크롤 연동(--i-o / --i-y / --i-s, --spot-o)은 그대로 두고 마스크 획만 한 번 재생한다. */
-@keyframes hero-rise {
-  from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(5px); }
-  to   { opacity: 1; transform: none; filter: none; }
+   첫 진입 시네마틱 모션 — 1.5초 안에 타이트하게 끝나는 명품 런칭 톤.
+     0.00s  스포트라이트(원뿔 빛줄기 + 중심 광원)와 오로라가 딥그린 위로 0.70s까지 서서히 켜진다.
+     0.05s  eyebrow가 오른쪽에서 왼쪽으로 슬라이딩.
+     0.15s  ㅁㄷ 로고: 오른쪽에서 왼쪽으로 translateX(48px→0) + scale(0.94→1) + 투명도(0→0.96), 0.85s 완료.
+     0.55s  완성되는 로고 표면을 은은한 대각선 빛 반사가 훑고 지나간다.
+     0.35s  '명' → 0.48s '도': translateX(48px→0) + opacity(0→1), cubic-bezier(0.22, 1, 0.36, 1)로 1.13s 완료.
+     0.72s  핸들 → 0.88s 하단 스크롤 안내. 1.40s 전체 마무리.
+   스크롤 연동(--i-o / --i-y / --i-s, --spot-o)은 그대로 두고 자식 요소만 한 번 재생한다. */
+@keyframes hero-slide-in {
+  from { opacity: 0; transform: translate3d(48px, 0, 0); }
+  to   { opacity: 1; transform: none; }
 }
-@keyframes mark-settle {
-  from { transform: scale(1.045); }
-  to   { transform: none; }
+@keyframes mark-arrive {
+  from { opacity: 0; transform: translate3d(48px, 0, 0) scale(0.94); }
+  to   { opacity: 0.96; transform: none; }
 }
 @keyframes mark-sweep {
   0%   { transform: translateX(0); opacity: 0; }
@@ -442,26 +425,44 @@ html.js .hero__write-cover { animation: hero-cover 0.24s linear var(--cover-d, 5
   100% { transform: translateX(1220px); opacity: 0; }
 }
 @keyframes hint-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
   to   { opacity: 1; transform: none; }
 }
-html.js .hero__eyebrow { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards; }
-html.js .hero__mark { animation: mark-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards; }
-html.js .hero__mark-sweep { animation: mark-sweep 0.85s cubic-bezier(0.4, 0, 0.2, 1) 1.82s both; }
-html.js .hero__handle { animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 5.1s backwards; }
-html.js .scrollhint__text { animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 5.26s backwards; }
-html.js .scrollhint__arrow { animation: hint-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 5.44s backwards, hint-bob 2.8s var(--ease) 6.1s infinite; }
+html.js .hero__eyebrow { animation: hero-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards; }
+html.js .hero__mark { animation: mark-arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards; }
+html.js .hero__char--myeong { animation: hero-slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+html.js .hero__char--do { animation: hero-slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.48s backwards; }
+html.js .hero__mark-sweep { animation: mark-sweep 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.55s both; }
+html.js .hero__handle { animation: hero-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.72s backwards; }
+html.js .scrollhint__text { animation: hero-slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.88s backwards; }
+html.js .scrollhint__arrow { animation: hint-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.0s backwards, hint-bob 2.8s var(--ease) 1.7s infinite; }
 
 /* 히어로 앰비언트 모션 — 완성된 타이틀·로고를 주기적으로 훑는 골드 쉬머. */
 @media (prefers-reduced-motion: no-preference) {
   /* 타이틀에 주기적으로 스치는 메탈릭 골드 광택 */
-  @keyframes titleSheenShift {
-    0%   { transform: translateX(-1000px); opacity: 0; }
-    2%   { opacity: 1; }
-    14%  { transform: translateX(4450px); opacity: 1; }
-    16%, 100% { transform: translateX(4450px); opacity: 0; }
+  html.js .hero__char {
+    background-image:
+      linear-gradient(108deg, rgba(255, 255, 255, 0) 40%, rgba(255, 236, 196, 0.5) 46%, rgba(255, 250, 238, 0.98) 50%, rgba(255, 236, 196, 0.45) 54%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(180deg, #fbfaf6 12%, #e9e7df 58%, #cfcbbf 100%);
+    background-size: 260% 100%, 100% 100%;
+    background-position: -8% 0, 0 0;
+    background-repeat: no-repeat;
   }
-  html.js .hero__title-sheen-shift { animation: titleSheenShift 8.5s cubic-bezier(0.4, 0, 0.2, 1) 5.6s infinite both; }
+  @keyframes titleSheen {
+    0%   { background-position: -8% 0, 0 0; }
+    16%  { background-position: 108% 0, 0 0; }
+    100% { background-position: 108% 0, 0 0; }
+  }
+  html.js .hero__char--myeong {
+    animation:
+      hero-slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards,
+      titleSheen 8.5s cubic-bezier(0.4, 0, 0.2, 1) 2.6s infinite;
+  }
+  html.js .hero__char--do {
+    animation:
+      hero-slide-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.48s backwards,
+      titleSheen 8.5s cubic-bezier(0.4, 0, 0.2, 1) 2.86s infinite;
+  }
   /* 로고 위를 주기적으로 훑는 골드 메탈릭 광택 */
   html.js .hero__mark-sweep--loop {
     animation: mark-sweep-gold-loop 9.5s cubic-bezier(0.4, 0, 0.2, 1) 3.4s infinite;
@@ -1716,14 +1717,12 @@ section[id] { scroll-margin-top: 64px; }
   .step { min-height: auto; opacity: 1; padding: 22px 0; }
   .scrollhint__arrow { animation: none; }
   html.js .hero__eyebrow, html.js .hero__mark, html.js .hero__handle,
+  html.js .hero__char--myeong, html.js .hero__char--do,
   html.js .scrollhint__text, html.js .scrollhint__arrow { animation: none !important; }
-  html.js .hero__write, html.js .hero__write-cover, html.js .hero__mark-sweep { animation: none !important; }
+  html.js .hero__mark-fill, html.js .hero__mark-sweep { animation: none !important; }
   html.js .hero__aurora, html.js .hero__beam, html.js .hero__beam--core, html.js .hero__source { animation: none !important; }
-  .hero__write { stroke-dashoffset: 0 !important; }
-  .hero__write-cover { opacity: 1 !important; }
   .hero__mark-sweep-clip { display: none; }
-  .hero__title-sheen-shift { display: none; }
-  .hero__eyebrow, .hero__handle { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .hero__char, .hero__eyebrow, .hero__handle { opacity: 1 !important; transform: none !important; filter: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .tile figcaption { opacity: 1; transform: none; }
   .js .plaque { opacity: 1; }
