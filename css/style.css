@@ -460,8 +460,11 @@ html.js .hero__source { animation: source-in 0.9s cubic-bezier(0.35, 0, 0.2, 1) 
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: none; }
 }
-html.js .hero__eyebrow { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
-html.js .hero__mark { animation: mark-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+/* hero-rise·char-focus는 끝난 뒤 forwards로 상태를 붙잡지 않는다(backwards) —
+   마지막 프레임이 기본 스타일과 같으므로, 애니메이션이 끝나면 남아 있던 filter 레이어가
+   풀려 글자가 본래 뾰족한 래스터로 돌아온다. */
+html.js .hero__eyebrow { animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards; }
+html.js .hero__mark { animation: mark-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards; }
 html.js .hero__mark-line--outer {
   animation:
     mark-line-draw 0.7s cubic-bezier(0.33, 1, 0.68, 1) 0.12s both,
@@ -475,11 +478,11 @@ html.js .hero__mark-line--hole {
 html.js .hero__mark-fill { animation: mark-fill-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both; }
 html.js .hero__mark-sweep { animation: mark-sweep 0.85s cubic-bezier(0.4, 0, 0.2, 1) 0.78s both; }
 html.js .hero__mark-burst { animation: mark-bloom 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both; }
-html.js .hero__char--myeong { animation: char-focus 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.58s both; }
-html.js .hero__char--do { animation: char-focus 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both; }
-html.js .hero__handle { animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both; }
-html.js .scrollhint__text { animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.66s both; }
-html.js .scrollhint__arrow { animation: hint-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 1.84s both, hint-bob 2.8s var(--ease) 2.5s infinite; }
+html.js .hero__char--myeong { animation: char-focus 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.58s backwards; }
+html.js .hero__char--do { animation: char-focus 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.82s backwards; }
+html.js .hero__handle { animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.5s backwards; }
+html.js .scrollhint__text { animation: hero-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.66s backwards; }
+html.js .scrollhint__arrow { animation: hint-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) 1.84s backwards, hint-bob 2.8s var(--ease) 2.5s infinite; }
 
 /* scene 2 — 10 */
 .hero__scene--ten {
