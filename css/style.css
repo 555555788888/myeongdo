@@ -1067,6 +1067,7 @@ html.js .anniv.is-in .anniv__desc { transition-delay: 0.5s; }
   display: flex; flex-direction: column;
   transition: transform 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
+.card > a { display: flex; flex-direction: column; flex: 1; }
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-6px);
