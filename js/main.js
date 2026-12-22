@@ -679,3 +679,123 @@
   lastY = -1;
   onScroll();
 })();
+
+/* ==========================================================================
+   명도 — 구성원 상세 모달 · 카드 앞/뒷면 플립 (2026-12-22)
+   .member HTML은 그대로 두고, 클릭·키보드 접근성만 JS에서 바인딩한다.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var modal = document.getElementById('memberModal');
+  if (!modal) return;
+
+  var members = Array.prototype.slice.call(document.querySelectorAll('.roster .member:not(.member--open)'));
+  if (!members.length) return;
+
+  var flip = document.getElementById('mmFlip');
+  var toggle = document.getElementById('mmToggle');
+  var front = document.getElementById('mmFront');
+  var roleEl = document.getElementById('mmRole');
+  var nameEl = document.getElementById('mmName');
+  var metaEl = document.getElementById('mmMeta');
+  var lineEl = document.getElementById('mmLine');
+  var closeBtn = modal.querySelector('.mm__close');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lastFocus = null;
+  var closeTimer = 0;
+
+  function read(el) {
+    return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function setFlipped(back) {
+    flip.classList.toggle('is-back', back);
+    flip.setAttribute('aria-pressed', String(back));
+    flip.setAttribute('aria-label', back ? '카드 앞면 보기' : '카드 뒷면 보기');
+    toggle.setAttribute('aria-pressed', String(back));
+    toggle.textContent = back ? '앞면 보기' : '뒷면 보기';
+  }
+
+  function open(member) {
+    var img = member.querySelector('.member__card');
+    var src = img ? img.getAttribute('src') : '';
+    roleEl.textContent = read(member.querySelector('.member__role'));
+    nameEl.textContent = read(member.querySelector('.member__name'));
+    metaEl.textContent = read(member.querySelector('.member__meta'));
+    lineEl.textContent = read(member.querySelector('.member__line'));
+    metaEl.hidden = !metaEl.textContent;
+    lineEl.hidden = !lineEl.textContent;
+    if (front) {
+      if (src) front.src = src; else front.removeAttribute('src');
+      front.alt = (img && img.getAttribute('alt')) || (nameEl.textContent + ' 명도 공식 멤버십 카드 앞면');
+    }
+    setFlipped(false);
+
+    window.clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    var sbw = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.paddingRight = sbw > 0 ? sbw + 'px' : '';
+    document.body.classList.add('is-locked');
+    window.requestAnimationFrame(function () { modal.classList.add('is-open'); });
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (modal.hidden) return;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    document.body.style.paddingRight = '';
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(function () {
+      if (modal.classList.contains('is-open')) return;
+      modal.hidden = true;
+      setFlipped(false);
+    }, reduce ? 0 : 320);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  function toggleFlip() {
+    setFlipped(!flip.classList.contains('is-back'));
+  }
+
+  members.forEach(function (m) {
+    m.setAttribute('role', 'button');
+    m.setAttribute('tabindex', '0');
+    m.setAttribute('aria-haspopup', 'dialog');
+    var nm = m.querySelector('.member__name');
+    m.setAttribute('aria-label', (nm ? read(nm) : '') + ' 상세 보기');
+    m.addEventListener('click', function () { open(m); });
+    m.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        open(m);
+      }
+    });
+  });
+
+  flip.addEventListener('click', toggleFlip);
+  toggle.addEventListener('click', toggleFlip);
+
+  modal.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== modal) {
+      if (t.getAttribute && t.getAttribute('data-mm-close') !== null) { close(); return; }
+      t = t.parentNode;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = Array.prototype.slice.call(modal.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
