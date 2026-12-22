@@ -1340,6 +1340,22 @@ html.js .anniv.is-in .anniv__desc { transition-delay: 0.5s; }
 .member__name { font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -0.03em; }
 .member__meta { font-size: 12px; color: rgba(126, 209, 168, 0.75); }
 .member__line { margin-top: auto; padding-top: 18px; font-size: 12.5px; color: var(--ink-dim); line-height: 1.6; }
+.member__card {
+  width: 100%; height: auto; aspect-ratio: 85.6 / 54;
+  margin-bottom: clamp(10px, 1.4vw, 18px);
+  border-radius: 3.71% / 5.88%;
+  box-shadow: 0 14px 26px -18px rgba(0, 0, 0, 0.9), 0 2px 8px -5px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+@media (hover: hover) {
+  .member:hover .member__card {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 32px -18px rgba(0, 0, 0, 0.95), 0 4px 10px -5px rgba(0, 0, 0, 0.5);
+  }
+}
+@media (hover: none) {
+  .member:active .member__card { transform: translateY(-1px); }
+}
 .member--open {
   background: linear-gradient(180deg, #0a1c15, #07120e);
   grid-column: 1 / -1;
