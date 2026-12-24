@@ -284,8 +284,9 @@
     if (tenYearGhost) tenYearGhost.textContent = Math.min(2027, shown + 1);
 
     var idx = 0;
+    var cursor = Math.min(2027, year) + 0.0001;
     tenEvents.forEach(function (ev, i) {
-      if (parseFloat(ev.getAttribute('data-year')) <= shown) idx = i;
+      if (parseFloat(ev.getAttribute('data-year')) <= cursor) idx = i;
     });
     if (idx !== tenIdx) {
       tenIdx = idx;
